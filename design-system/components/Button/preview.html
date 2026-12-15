@@ -1,0 +1,21 @@
+<!-- @dsCard group="Buttons" height=380 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
+<div id="root" style="padding:24px;font-family:var(--font-sans);color:var(--ink);background-color:var(--paper-50);background-image:var(--texture-dots);background-size:var(--texture-dots-size)"></div>
+<script>
+(function(){
+  var h = React.createElement, B = window.DungDS.Button;
+  var variants = ['filled','outlined','ghost','text'];
+  var states = [[null,'Default'],['hover','Hover'],['pressed','Pressed'],['disabled','Disabled'],['loading','Loading']];
+  var th = function(t){ return h('th',{style:{font:'500 11px/16px var(--font-mono)',letterSpacing:'.08em',textTransform:'uppercase',color:'var(--ink)',textAlign:'left',padding:'0 16px 8px 0'}},t); };
+  var rows = variants.map(function(v){
+    return h('tr',{key:v}, h('td',{style:{font:'500 11px/16px var(--font-mono)',letterSpacing:'.08em',textTransform:'uppercase',color:'var(--ink)',paddingRight:16}},v),
+      states.map(function(s){ return h('td',{key:s[1],style:{padding:'6px 16px 6px 0'}},
+        h(B,{variant:v,size:'small',state:s[0]==='loading'?undefined:s[0],loading:s[0]==='loading'},'Button')); }));
+  });
+  var sizes = h('div',{style:{display:'flex',gap:16,alignItems:'center',marginTop:20,flexWrap:'wrap'}},
+    ['large','medium','small','tiny'].map(function(z){ return h(B,{key:z,size:z},z.charAt(0).toUpperCase()+z.slice(1)); }),
+    h(B,{size:'small',variant:'outlined',icon:'left'},'Chip left'), h(B,{size:'small',variant:'ghost',icon:'none'},'No chip'));
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',null,
+    h('table',{style:{borderCollapse:'collapse'}}, h('thead',null,h('tr',null,th(''),states.map(function(s){return h(React.Fragment,{key:s[1]},th(s[1]));}))), h('tbody',null,rows)), sizes));
+})();
+</script>

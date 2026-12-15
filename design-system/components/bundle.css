@@ -1,0 +1,45 @@
+/* Button: a flat pill with a round arrow chip. No strokes, no shadows, no 3D base. */
+.dds-btn{display:inline-flex;align-items:center;justify-content:center;font-family:var(--font-sans);font-size:15px;line-height:20px;font-weight:700;color:var(--charcoal);background:var(--green-500);border:0;border-radius:var(--radius-pill);cursor:pointer;white-space:nowrap;transition:background-color .2s,color .2s}
+.dds-btn__inner{display:inline-flex;align-items:center;gap:12px}
+.dds-btn__chip{display:grid;place-items:center;flex:none;border-radius:999px;background:var(--charcoal);color:#fff;overflow:hidden}
+.dds-btn__icon{width:12px;height:12px;flex:none;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.dds-btn:hover .dds-btn__icon,.dds-btn.is-hover .dds-btn__icon{transform:translateX(3px)}
+.dds-btn:focus-visible{outline:3px solid var(--orange-600);outline-offset:3px}
+/* sizes: 56 / 48 / 40 / 32 */
+.dds-btn--large{padding:18px 28px}.dds-btn--large .dds-btn__chip{width:40px;height:40px}
+.dds-btn--medium{padding:14px 24px}.dds-btn--medium .dds-btn__chip{width:34px;height:34px}
+.dds-btn--small{padding:10px 18px;font-size:14px}.dds-btn--small .dds-btn__chip{width:28px;height:28px}
+.dds-btn--tiny{padding:7px 14px;font-size:13px;line-height:18px}.dds-btn--tiny .dds-btn__chip{width:22px;height:22px}.dds-btn--tiny .dds-btn__icon{width:10px;height:10px}
+.dds-btn--large.dds-btn--chip-right{padding:8px 8px 8px 26px}.dds-btn--large.dds-btn--chip-left{padding:8px 26px 8px 8px}
+.dds-btn--medium.dds-btn--chip-right{padding:7px 7px 7px 22px}.dds-btn--medium.dds-btn--chip-left{padding:7px 22px 7px 7px}
+.dds-btn--small.dds-btn--chip-right{padding:6px 6px 6px 18px}.dds-btn--small.dds-btn--chip-left{padding:6px 18px 6px 6px}
+.dds-btn--tiny.dds-btn--chip-right{padding:5px 5px 5px 12px}.dds-btn--tiny.dds-btn--chip-left{padding:5px 12px 5px 5px}
+/* radius */
+.dds-btn--rpill{border-radius:var(--radius-pill)}.dds-btn--r4{border-radius:var(--radius-sm)}.dds-btn--r8{border-radius:var(--radius-md)}.dds-btn--r16,.dds-btn--r32{border-radius:var(--radius-lg)}
+/* filled: green pill, charcoal chip */
+.dds-btn--filled:hover,.dds-btn--filled.is-hover{background:var(--green-400)}
+.dds-btn--filled:active,.dds-btn--filled.is-pressed{background:var(--green-600)}
+/* outlined (Figma name kept): white pill, green chip */
+.dds-btn--outlined{background:#fff}
+.dds-btn--outlined .dds-btn__chip{background:var(--green-500);color:var(--charcoal)}
+.dds-btn--outlined:hover,.dds-btn--outlined.is-hover{background:var(--green-50)}
+.dds-btn--outlined:active,.dds-btn--outlined.is-pressed{background:var(--green-100)}
+/* ghost: cream pill, charcoal chip */
+.dds-btn--ghost{background:var(--paper-100)}
+.dds-btn--ghost:hover,.dds-btn--ghost.is-hover{background:#e6dccb}
+.dds-btn--ghost:active,.dds-btn--ghost.is-pressed{background:var(--paper-200)}
+/* text: underlined link with a small arrow */
+.dds-btn--text{background:none;border-radius:0;padding-left:2px!important;padding-right:2px!important;text-decoration:underline;text-decoration-color:var(--green-500);text-decoration-thickness:2px;text-underline-offset:6px}
+.dds-btn--text .dds-btn__inner{gap:6px}
+.dds-btn--text:hover,.dds-btn--text.is-hover{color:var(--green-800);text-decoration-color:var(--green-700)}
+.dds-btn--text:active,.dds-btn--text.is-pressed{color:var(--green-900)}
+/* disabled */
+.dds-btn:disabled{background:var(--paper-100);color:#8c8579;cursor:not-allowed}
+.dds-btn:disabled .dds-btn__chip{background:var(--paper-200);color:#8c8579}
+.dds-btn:disabled .dds-btn__icon{transform:none}
+.dds-btn--text:disabled{background:none;text-decoration-color:var(--paper-200)}
+/* loading: a small spinning ring */
+.dds-btn__loader{display:inline-grid;place-items:center;width:20px;height:20px}
+.dds-btn__loader::before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:dds-spin .8s linear infinite}
+@keyframes dds-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.dds-btn__loader::before{animation:none}.dds-btn,.dds-btn__icon{transition:none}}

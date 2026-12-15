@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>miintocology. · Portfolio home</title>
+<meta name="claude:search" content="A portfolio homepage for a UI/UX designer in EdTech, laid out like a monthly report: a giant wordmark hero on grass green and chapter cards, then rounded panels that stick and stack over each other as you scroll. Visitors read the about summary with a company ticker, open one experience row at a time, browse the toolkit, filter selected work in a bento grid with an index list and copy the contact email. Flat grass-green, coral and charcoal with Space Grotesk headings and mono labels.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* ===== tokens (miintocology. design system) ===== */
+:root{
+ --green-50:#f4fbef;--green-100:#e6f6da;--green-200:#cdedb5;--green-300:#b0e38d;--green-400:#9edb76;--green-500:#8ed462;--green-600:#6db843;--green-700:#3f7a25;--green-800:#2e5b1b;--green-900:#1d3b11;
+ --orange-100:#ffe3da;--orange-500:#ff6b4a;--orange-600:#e84f2e;--orange-700:#b83d22;
+ --cyan-200:#b9dfff;--cyan-400:#2ba0ff;--purple-100:#f6e9ff;--purple-300:#ebc1ff;--yellow-100:#fdfac2;--yellow-400:#f5e211;
+ --paper-50:#f6f1e7;--paper-100:#ede5d6;--paper-200:#ddd2bf;--charcoal:#2c2e2a;--white:#fff;
+ --ink:var(--charcoal);--muted:#5e5a52;
+ --radius-sm:6px;--radius-md:12px;--radius-lg:24px;--radius-xl:40px;--radius-pill:999px;
+ --texture-dots:radial-gradient(rgba(44,46,42,.04) .5px,transparent .8px);--texture-dots-size:12px 12px;
+ --texture-dots-light:radial-gradient(rgba(255,255,255,.08) .5px,transparent .8px);
+ --font-display:"Space Grotesk","Manrope",system-ui,sans-serif;--font-sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;--font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+ /* layout rhythm */
+ --pad:32px;          /* page gutter */
+ --sec:56px;          /* section (panel) padding: 56 / 40 / 24 */
+ --gap:16px;          /* gap between stacked panels and cards */
+ color-scheme:light;
+}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;color:var(--ink);font:400 16px/1.6 var(--font-sans);background-color:var(--paper-50);background-image:var(--texture-dots);background-size:var(--texture-dots-size);overflow-x:clip}
+a{color:inherit}svg{display:block}p{margin:0}
+:focus-visible{outline:3px solid var(--orange-600);outline-offset:3px}
+h1,h2,h3{font-family:var(--font-display);font-weight:700;letter-spacing:-.04em;margin:0}
+.wrap{max-width:1344px;margin:0 auto;padding:0 var(--pad)}
+.mono{font:500 13px/18px var(--font-mono);letter-spacing:.06em;text-transform:uppercase}
+.muted{color:var(--muted)}
+
+/* ===== type hierarchy: one scale for every section =====
+   L1 kicker  · label-md 13 mono
+   L2 h2      · display-lg 48 / 36 / 30
+   L3 h3      · display-xs 24
+   body       · text-lg 18 (lead) / text-md 16                */
+h2{font-size:48px;line-height:1.08}
+h3{font-size:24px;line-height:1.2}
+.lead{font-size:18px;line-height:28px;color:var(--muted)}
+
+/* ===== button (shared with the design system) ===== */
+.dds-btn{display:inline-flex;align-items:center;justify-content:center;font:700 15px/20px var(--font-sans);color:var(--charcoal);background:var(--green-500);border:0;border-radius:var(--radius-pill);cursor:pointer;white-space:nowrap;text-decoration:none;transition:background-color .2s}
+.dds-btn__inner{display:inline-flex;align-items:center;gap:12px}
+.dds-btn__chip{display:grid;place-items:center;flex:none;border-radius:999px;background:var(--charcoal);color:#fff}
+.dds-btn__icon{width:12px;height:12px;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.dds-btn:hover .dds-btn__icon{transform:translateX(3px)}
+.dds-btn--large{padding:8px 8px 8px 26px}.dds-btn--large .dds-btn__chip{width:40px;height:40px}
+.dds-btn--small{padding:6px 6px 6px 18px;font-size:14px}.dds-btn--small .dds-btn__chip{width:28px;height:28px}
+.dds-btn--filled:hover{background:var(--green-400)}.dds-btn--filled:active{background:var(--green-600)}
+.dds-btn--outlined{background:#fff}.dds-btn--outlined .dds-btn__chip{background:var(--green-500);color:var(--charcoal)}
+.dds-btn--outlined:hover{background:var(--green-50)}
+.dds-btn--ghost{background:var(--paper-100)}.dds-btn--ghost:hover{background:#e6dccb}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+
+/* ===== nav: floating white pill ===== */
+.nav{position:sticky;top:12px;z-index:20;margin:12px auto 0;max-width:1344px;padding:0 var(--pad)}
+.nav .bar{position:relative;overflow:hidden;display:flex;align-items:center;gap:16px;background:#fff;border-radius:var(--radius-pill);padding:8px 8px 8px 24px;min-height:60px}
+.prog{position:fixed;left:0;top:0;z-index:30;height:4px;width:100%;background:var(--green-600);transform-origin:0 50%;transform:scaleX(var(--sp,0));pointer-events:none}
+.logo{flex:none;width:150px}.logo svg{width:100%;height:auto}
+.menu{display:flex;gap:4px;flex:1;justify-content:center}
+.menu a{text-decoration:none;font-weight:600;font-size:14px;padding:10px 16px;border-radius:var(--radius-pill)}
+.menu a:hover{background:var(--paper-100)}
+.menu a[aria-current=true]{background:var(--charcoal);color:#fff}
+
+/* ===== layer 1: stacked panels ===== */
+main{display:flex;flex-direction:column;gap:var(--gap);padding-top:var(--gap)}
+/* stacking: each panel sticks, the next one slides over it */
+main>.panel{position:sticky;top:var(--top,88px);transform-origin:50% 0;transform:scale(calc(1 - var(--p,0)*.05))}
+main>.panel::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--charcoal);opacity:calc(var(--p,0)*.3);pointer-events:none}
+.anc{height:0;margin-bottom:calc(-1*var(--gap))}
+.panel{border-radius:var(--radius-xl);padding:var(--sec);background:#fff}
+.panel.paper{background:var(--paper-100)}
+.panel.green{background-color:var(--green-500);background-image:var(--texture-dots);background-size:var(--texture-dots-size)}
+.panel.dark{background-color:var(--charcoal);background-image:var(--texture-dots-light);background-size:var(--texture-dots-size);color:#fff}
+.panel.dark .muted,.panel.dark .lead{color:#d6d1c6}
+
+/* ===== layer 2: the section head, identical everywhere ===== */
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 40px;align-items:end;padding-bottom:32px;margin-bottom:32px;border-bottom:1px solid var(--paper-200)}
+.panel.paper .sh{border-color:var(--paper-200)}
+.panel.green .sh{border-color:rgba(44,46,42,.18)}
+.panel.dark .sh{border-color:rgba(255,255,255,.14)}
+.sh .k{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.sh .k b{display:inline-grid;place-items:center;min-width:36px;height:24px;padding:0 8px;border-radius:var(--radius-pill);background:var(--charcoal);color:#fff;font:inherit}
+.panel.dark .sh .k b{background:var(--green-500);color:var(--charcoal)}
+.sh .r{justify-self:end;max-width:52ch;display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.sh.c{grid-template-columns:minmax(0,1fr);text-align:center;justify-items:center}
+.sh.c .k{justify-content:center}.sh.c .r{justify-self:center;align-items:center}
+
+/* ===== layer 3: cards inside panels ===== */
+.card{border-radius:var(--radius-lg);background:var(--paper-50);padding:24px}
+.panel.paper .card{background:#fff}
+
+/* ===== hero ===== */
+
+.hero .top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:32px}
+.avail{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:var(--radius-pill);padding:8px 14px}
+.avail i{width:8px;height:8px;border-radius:50%;background:var(--green-600);box-shadow:0 0 0 4px var(--green-100)}
+.word{position:relative}
+.word svg{width:100%;height:auto}
+.orb{position:absolute;right:1.2%;top:-14%;width:clamp(64px,10vw,140px);aspect-ratio:1;border-radius:50%;background:var(--orange-500);display:grid;place-items:center;transform:rotate(-12deg)}
+.orb svg{width:46%;height:auto}
+.hero .intro{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 40px;align-items:end;margin-top:40px}
+.hero .intro h1{font-size:48px;line-height:1.08}
+.hero .intro h1 em{font-style:normal;background:#fff;border-radius:var(--radius-md);padding:0 10px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.panel.green .muted,.panel.green .lead{color:var(--charcoal)}
+.hero .intro .r{display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+.meta{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--gap);margin-top:40px}
+.meta div{background:#fff;border-radius:var(--radius-lg);padding:16px 20px;display:flex;flex-direction:column;gap:4px}
+.meta span{color:var(--muted)}
+.meta b{font-size:15px;line-height:22px}
+
+/* chapters */
+.chap-h{display:flex;justify-content:center;margin:40px 0 16px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:var(--radius-pill);background:var(--charcoal);color:#fff}
+.chapters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--gap)}
+.chap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-height:168px;padding:24px 16px;border-radius:var(--radius-lg);background:#fff;text-decoration:none;text-align:center;transition:transform .3s cubic-bezier(.2,.8,.2,1),background-color .2s}
+.chap svg{width:40px;height:40px}
+.chap .n{color:var(--muted)}
+@media(hover:hover){.chap:hover{transform:translateY(-4px);background:var(--green-500)}.chap:hover .n{color:var(--charcoal)}}
+
+/* ===== halftone banner ===== */
+.ht{position:relative;height:clamp(240px,28vw,400px);border-radius:var(--radius-xl);overflow:hidden;background:var(--green-300)}
+.ht i{position:absolute;inset:0;background-size:12px 12px}
+.ht .d1{background-image:radial-gradient(circle,var(--green-800) 0 3.6px,transparent 4.2px);-webkit-mask:radial-gradient(120% 140% at 0% 100%,#000 0 30%,transparent 30.4% 37%,#000 37.4% 52%,transparent 70%);mask:radial-gradient(120% 140% at 0% 100%,#000 0 30%,transparent 30.4% 37%,#000 37.4% 52%,transparent 70%)}
+.ht .d2{background-image:radial-gradient(circle,var(--green-600) 0 2.6px,transparent 3.2px);-webkit-mask:radial-gradient(90% 120% at 100% 0%,#000 0 34%,transparent 34.4% 40%,#000 40.4% 60%,transparent 80%);mask:radial-gradient(90% 120% at 100% 0%,#000 0 34%,transparent 34.4% 40%,#000 40.4% 60%,transparent 80%)}
+.ht .d3{background-image:radial-gradient(circle,#fff 0 2.2px,transparent 2.8px);-webkit-mask:radial-gradient(60% 80% at 62% 120%,transparent 0 40%,#000 41% 48%,transparent 49%);mask:radial-gradient(60% 80% at 62% 120%,transparent 0 40%,#000 41% 48%,transparent 49%)}
+.ht .cap{position:absolute;left:24px;bottom:24px;right:24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.ht .cap span{background:#fff;border-radius:var(--radius-pill);padding:8px 14px}
+
+/* ===== about ===== */
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:var(--gap)}
+.about .card{display:flex;flex-direction:column;gap:20px}
+.about .say{font:500 28px/1.3 var(--font-display);letter-spacing:-.03em}
+.about .say em{font-style:normal;background:var(--green-100);border-radius:var(--radius-sm);padding:0 6px}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.nums div{background:var(--paper-50);border-radius:var(--radius-lg);padding:20px 24px;display:flex;flex-direction:column;gap:6px}
+.nums b{font:700 48px/1 var(--font-display);letter-spacing:-.04em}
+.nums div:first-child{background:var(--green-500)}
+.nums div:first-child .muted{color:var(--charcoal)}
+.tick{display:flex;align-items:center;gap:24px;margin-top:var(--gap);padding:16px 24px;border-radius:var(--radius-lg);background:var(--paper-50)}
+.tick>.mono{flex:none}
+.tk{flex:1;display:flex;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.tk-in{flex:none;display:flex;align-items:center;gap:32px;padding-right:32px;animation:tk 26s linear infinite}
+.tk:hover .tk-in{animation-play-state:paused}
+.tk-in b{font:700 24px/32px var(--font-display);letter-spacing:-.04em;white-space:nowrap}
+.tk-in svg{width:16px;height:16px;color:var(--green-600);flex:none}
+@keyframes tk{to{transform:translateX(-100%)}}
+@media(max-width:600px){.tick{flex-direction:column;align-items:flex-start;gap:8px;padding:16px}.tk{width:100%}.tk-in b{font-size:20px}}
+
+/* ===== experience ===== */
+.xp{display:flex;flex-direction:column;gap:12px}
+.row{border-radius:var(--radius-lg);background:#fff;transition:background-color .2s}
+.row button{width:100%;display:grid;grid-template-columns:56px minmax(0,1fr) auto 44px;gap:20px;align-items:center;padding:20px 20px 20px 24px;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.row .yrs{background:var(--paper-50);border-radius:var(--radius-pill);padding:6px 12px}
+.row .tg{width:44px;height:44px;border-radius:50%;background:var(--paper-100);display:grid;place-items:center;transition:transform .3s,background-color .2s}
+.row .tg svg{width:14px;height:14px;transform:rotate(90deg)}
+.row[data-open=true]{background:var(--green-500)}
+.row[data-open=true] .tg{background:var(--charcoal);color:#fff;transform:rotate(180deg)}
+.row[data-open=true] .yrs{background:#fff}
+.row .body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.2,.8,.2,1)}
+.row[data-open=true] .body{grid-template-rows:1fr}
+.row .body>div{overflow:hidden}
+.row .in{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1.6fr);gap:20px;padding:0 24px 24px}
+.row .in p{max-width:68ch}
+
+/* ===== work ===== */
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{font:600 14px/1 var(--font-sans);color:#fff;background:rgba(255,255,255,.1);border:0;border-radius:var(--radius-pill);padding:12px 18px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.filters button:hover{background:rgba(255,255,255,.18)}
+.filters button[aria-pressed=true]{background:var(--green-500);color:var(--charcoal)}
+.filters .n{font:500 11px/1 var(--font-mono);opacity:.7}
+/* bento: three featured projects */
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:248px;gap:var(--gap)}
+.pc{position:relative;overflow:hidden;border-radius:var(--radius-lg);padding:24px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:var(--charcoal);background-image:var(--texture-dots);background-size:var(--texture-dots-size)}
+.pc:nth-child(1){grid-column:span 7;grid-row:span 2}
+.pc:nth-child(2),.pc:nth-child(3){grid-column:span 5}
+.bento[data-n="1"] .pc{grid-column:1/-1}
+.bento[data-n="2"] .pc{grid-column:span 6;grid-row:span 2}
+.pc .top,.pc .bt{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pc .bt{align-items:flex-end}
+.pc .tag{background:#fff;border-radius:var(--radius-pill);padding:6px 12px}
+.pc .num{font:500 13px/18px var(--font-mono)}
+.pc .nm{max-width:60%}
+.pc .nm span{display:block;margin-bottom:6px}
+.pc .go{flex:none;width:44px;height:44px;border-radius:50%;background:var(--charcoal);color:#fff;display:grid;place-items:center;transition:transform .3s}
+.pc .go svg{width:14px;height:14px}
+/* mock artwork: a small browser window, or shapes for illustration */
+.mk{position:absolute;right:-6%;top:22%;width:58%;aspect-ratio:16/10;background:#fff;border-radius:var(--radius-md);overflow:hidden;transform:rotate(-4deg);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.mk .tb{display:flex;gap:5px;padding:9px 12px;background:var(--paper-100)}
+.mk .tb i{width:7px;height:7px;border-radius:50%;background:var(--paper-200)}
+.mk .bd{padding:8%;display:grid;grid-template-columns:1.3fr 1fr;gap:8%}
+.mk s{display:block;height:8px;border-radius:99px;background:var(--paper-100);margin-bottom:8px;text-decoration:none}
+.mk s:nth-child(2){width:70%}
+.mk u{display:block;width:50%;height:18px;border-radius:99px;margin-top:12px}
+.mk em{display:block;border-radius:var(--radius-sm);aspect-ratio:1}
+.pc:nth-child(1) .mk{top:auto;bottom:-6%;right:-4%;width:72%}
+.sh2{position:absolute;right:8%;top:24%;width:44%;aspect-ratio:1;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.sh2 i{position:absolute;border-radius:50%}
+.sh2 i:nth-child(1){inset:0 30% 30% 0;background:#fff}
+.sh2 i:nth-child(2){inset:30% 0 0 30%;border-radius:var(--radius-lg);background:var(--charcoal);opacity:.9}
+.pc.soon{background-color:rgba(255,255,255,.06);color:#fff}
+.pc.soon .tag{background:rgba(255,255,255,.12)}
+@media(hover:hover){.pc:hover .mk{transform:rotate(0) translateY(-8px)}.pc:hover .sh2{transform:rotate(18deg) scale(1.06)}.pc:hover .go{transform:rotate(-45deg)}}
+
+/* index: every other project as a row */
+.idx{margin-top:var(--gap);border-radius:var(--radius-lg);background:rgba(255,255,255,.06);padding:8px;display:flex;flex-direction:column;gap:4px}
+.idx-h{display:flex;justify-content:space-between;gap:12px;padding:12px 16px 8px;color:#d6d1c6}
+.idx a{display:grid;grid-template-columns:48px minmax(0,1fr) auto 44px;gap:16px;align-items:center;padding:12px 12px 12px 16px;border-radius:var(--radius-md);text-decoration:none;color:#fff;transition:background-color .2s,color .2s}
+.idx .tg2{background:rgba(255,255,255,.1);border-radius:var(--radius-pill);padding:6px 12px}
+.idx .go{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;transition:background-color .2s,transform .3s}
+.idx .go svg{width:14px;height:14px}
+.idx .sw{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:12px;vertical-align:middle}
+.idx a:hover{background:var(--green-500);color:var(--charcoal)}
+.idx a:hover .tg2{background:#fff}.idx a:hover .go{background:var(--charcoal);color:#fff;transform:rotate(-45deg)}
+
+/* ===== toolkit ===== */
+.kits{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:var(--gap)}
+.kit{display:flex;flex-direction:column;gap:20px}
+.kit-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.tools2{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tool{display:flex;align-items:center;gap:12px;background:#fff;border-radius:var(--radius-md);padding:12px}
+.tool .mg{width:40px;height:40px;flex:none;border-radius:var(--radius-md);display:grid;place-items:center;font:700 16px/1 var(--font-display);letter-spacing:-.02em;transition:border-radius .4s}
+.tool b{font-size:15px;line-height:20px}
+@media(hover:hover){.tool:hover .mg{border-radius:50%}}
+
+/* ===== contact: type on the green field, no boxes ===== */
+.contact{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px 56px;align-items:end}
+.mailc{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.contact .mail{font:700 clamp(28px,4.4vw,60px)/1.05 var(--font-display);letter-spacing:-.04em;overflow-wrap:anywhere;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:10px}
+.links{display:flex;flex-direction:column}
+.links a{display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none;padding:18px 0;border-top:1px solid rgba(44,46,42,.25)}
+.links a:last-child{border-bottom:1px solid rgba(44,46,42,.25)}
+.links b{font:700 24px/32px var(--font-display);letter-spacing:-.04em}
+.links small{display:block;font-size:14px;color:var(--charcoal)}
+.links .go{width:44px;height:44px;border-radius:50%;background:var(--charcoal);color:#fff;display:grid;place-items:center;flex:none;transition:transform .3s}
+.links .go svg{width:14px;height:14px}
+@media(hover:hover){.links a:hover .go{transform:rotate(-45deg)}}
+
+/* ===== footer ===== */
+footer{padding:var(--gap) 0 40px}
+footer .fbox{border-radius:var(--radius-xl);background:#fff;padding:var(--sec)}
+footer .big{width:100%;height:auto}
+footer .row2{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--muted);border-top:1px solid var(--paper-200);padding-top:20px;margin-top:32px}
+footer nav{display:flex;gap:20px;flex-wrap:wrap}
+footer nav a{text-decoration:none}footer nav a:hover{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--charcoal);color:#fff;font-size:14px;padding:10px 18px;border-radius:99px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
+.toast.on{opacity:1}
+
+/* ===== responsive: 1024 tablet, 600 phone ===== */
+@media(max-width:1024px){
+ :root{--sec:40px;--pad:24px}
+ h2,.hero .intro h1{font-size:36px}
+ .menu{display:none}.nav .bar{justify-content:space-between}
+ .sh,.hero .intro,.about,.contact{grid-template-columns:minmax(0,1fr)}
+ .sh .r{justify-self:start}
+ .meta{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .chapters{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .kits{grid-template-columns:minmax(0,1fr)}
+ .bento{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:232px}
+ .pc:nth-child(1){grid-column:1/-1;grid-row:span 2}.pc:nth-child(2),.pc:nth-child(3){grid-column:span 3}
+ .row .in{grid-template-columns:56px minmax(0,1fr)}.row .in p{grid-column:2}
+}
+@media(max-width:600px){
+ :root{--sec:24px;--pad:16px;--gap:12px}
+ h2,.hero .intro h1{font-size:30px}
+ .panel,footer .fbox{border-radius:var(--radius-lg)}
+ .logo{width:128px}.nav .bar{padding-left:18px}
+
+ .orb{width:44px;top:-70%;right:0}
+ .meta,.chapters{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .chap{min-height:128px}
+ .chapters a:last-child{grid-column:1/-1}
+ .tools2{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tool{padding:10px;gap:8px}.tool .mg{width:32px;height:32px;font-size:13px}.tool b{font-size:13px;line-height:18px}
+ .about .say{font-size:22px}
+ .nums b{font-size:36px}
+ .row button{grid-template-columns:32px minmax(0,1fr) 44px;gap:12px;padding:16px}
+ .row .yrs{display:none}
+ .row .in{grid-template-columns:minmax(0,1fr);gap:8px;padding:0 16px 16px}.row .in p{grid-column:1}
+ .bento{grid-template-columns:minmax(0,1fr);grid-auto-rows:220px}
+ .pc:nth-child(n),.bento[data-n] .pc{grid-column:1/-1;grid-row:span 1}.pc:nth-child(1){grid-row:span 1}
+ .pc{padding:20px}.pc .nm{max-width:none}.mk,.sh2{display:none}
+ .bento{grid-auto-rows:minmax(168px,auto)}
+ .idx a{grid-template-columns:28px minmax(0,1fr) 44px;gap:10px}.idx .tg2{display:none}
+ .acts .dds-btn{width:100%;justify-content:space-between}
+}
+
+/* ===== motion ===== */
+.mo .rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.mo .rv.in{opacity:1;transform:none}
+.mo .orb{animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(348deg)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.mo .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="wm" viewBox="70 270 6360 914"><path fill-rule="evenodd" d="M70 984V488H194V542H212Q225 517 255.0 498.5Q285 480 334 480Q387 480 419.0 500.5Q451 521 468 554H486Q503 522 534.0 501.0Q565 480 622 480Q668 480 705.5 499.5Q743 519 765.5 558.5Q788 598 788 658V984H662V667Q662 626 641.0 605.5Q620 585 582 585Q539 585 515.5 612.5Q492 640 492 691V984H366V667Q366 626 345.0 605.5Q324 585 286 585Q243 585 219.5 612.5Q196 640 196 691V984ZM904 984V488H1030V984ZM967 430Q933 430 909.5 408.0Q886 386 886 350Q886 314 909.5 292.0Q933 270 967 270Q1002 270 1025.0 292.0Q1048 314 1048 350Q1048 386 1025.0 408.0Q1002 430 967 430ZM1150 984V488H1276V984ZM1213 430Q1179 430 1155.5 408.0Q1132 386 1132 350Q1132 314 1155.5 292.0Q1179 270 1213 270Q1248 270 1271.0 292.0Q1294 314 1294 350Q1294 386 1271.0 408.0Q1248 430 1213 430ZM1396 984V488H1520V553H1538Q1550 527 1583.0 503.5Q1616 480 1683 480Q1741 480 1784.5 506.5Q1828 533 1852.0 579.5Q1876 626 1876 688V984H1750V698Q1750 642 1722.5 614.0Q1695 586 1644 586Q1586 586 1554.0 624.5Q1522 663 1522 732V984ZM2182 984Q2133 984 2102.5 953.5Q2072 923 2072 872V592H1948V488H2072V334H2198V488H2334V592H2198V850Q2198 880 2226 880H2322V984ZM2664 998Q2590 998 2531.0 968.0Q2472 938 2438.0 881.0Q2404 824 2404 744V728Q2404 648 2438.0 591.0Q2472 534 2531.0 504.0Q2590 474 2664 474Q2738 474 2797.0 504.0Q2856 534 2890.0 591.0Q2924 648 2924 728V744Q2924 824 2890.0 881.0Q2856 938 2797.0 968.0Q2738 998 2664 998ZM2664 886Q2722 886 2760.0 848.5Q2798 811 2798 741V731Q2798 661 2760.5 623.5Q2723 586 2664 586Q2606 586 2568.0 623.5Q2530 661 2530 731V741Q2530 811 2568.0 848.5Q2606 886 2664 886ZM3253 998Q3181 998 3122.5 968.0Q3064 938 3030.0 881.0Q2996 824 2996 743V729Q2996 648 3030.0 591.0Q3064 534 3122.5 504.0Q3181 474 3253 474Q3324 474 3375.0 499.0Q3426 524 3457.5 567.5Q3489 611 3499 666L3377 692Q3373 662 3359.0 638.0Q3345 614 3319.5 600.0Q3294 586 3256 586Q3218 586 3187.5 602.5Q3157 619 3139.5 651.5Q3122 684 3122 731V741Q3122 788 3139.5 820.5Q3157 853 3187.5 869.5Q3218 886 3256 886Q3313 886 3342.5 856.5Q3372 827 3380 779L3502 808Q3489 861 3457.5 904.5Q3426 948 3375.0 973.0Q3324 998 3253 998ZM3822 998Q3748 998 3689.0 968.0Q3630 938 3596.0 881.0Q3562 824 3562 744V728Q3562 648 3596.0 591.0Q3630 534 3689.0 504.0Q3748 474 3822 474Q3896 474 3955.0 504.0Q4014 534 4048.0 591.0Q4082 648 4082 728V744Q4082 824 4048.0 881.0Q4014 938 3955.0 968.0Q3896 998 3822 998ZM3822 886Q3880 886 3918.0 848.5Q3956 811 3956 741V731Q3956 661 3918.5 623.5Q3881 586 3822 586Q3764 586 3726.0 623.5Q3688 661 3688 731V741Q3688 811 3726.0 848.5Q3764 886 3822 886ZM4178 984V284H4304V984ZM4660 998Q4586 998 4527.0 968.0Q4468 938 4434.0 881.0Q4400 824 4400 744V728Q4400 648 4434.0 591.0Q4468 534 4527.0 504.0Q4586 474 4660 474Q4734 474 4793.0 504.0Q4852 534 4886.0 591.0Q4920 648 4920 728V744Q4920 824 4886.0 881.0Q4852 938 4793.0 968.0Q4734 998 4660 998ZM4660 886Q4718 886 4756.0 848.5Q4794 811 4794 741V731Q4794 661 4756.5 623.5Q4719 586 4660 586Q4602 586 4564.0 623.5Q4526 661 4526 731V741Q4526 811 4564.0 848.5Q4602 886 4660 886ZM4992 738V722Q4992 644 5023.0 588.5Q5054 533 5105.5 503.5Q5157 474 5218 474Q5286 474 5321.0 498.0Q5356 522 5372 548H5390V488H5514V1072Q5514 1123 5484.0 1153.5Q5454 1184 5404 1184H5072V1074H5360Q5388 1074 5388 1044V915H5370Q5360 931 5342.0 947.5Q5324 964 5294.0 975.0Q5264 986 5218 986Q5157 986 5105.5 956.5Q5054 927 5023.0 871.5Q4992 816 4992 738ZM5254 876Q5312 876 5351.0 839.0Q5390 802 5390 735V725Q5390 657 5351.5 620.5Q5313 584 5254 584Q5196 584 5157.0 620.5Q5118 657 5118 725V735Q5118 802 5157.0 839.0Q5196 876 5254 876ZM5688 1184V1074H5958Q5986 1074 5986 1044V919H5968Q5960 936 5943.0 953.0Q5926 970 5897.0 981.0Q5868 992 5823 992Q5765 992 5721.5 965.5Q5678 939 5654.0 892.0Q5630 845 5630 784V488H5756V774Q5756 830 5783.5 858.0Q5811 886 5862 886Q5920 886 5952.0 847.5Q5984 809 5984 740V488H6110V1072Q6110 1123 6080.0 1153.5Q6050 1184 6000 1184ZM6170 854a130 130 0 1 0 260 0a130 130 0 1 0 -260 0Z M6226 854a74 74 0 1 0 148 0a74 74 0 1 0 -148 0Z"/></symbol>
+ <symbol id="arr" viewBox="0 0 12 12"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="spark" viewBox="0 0 40 40"><path d="M20 2c1.6 9.4 8.6 16.4 18 18-9.4 1.6-16.4 8.6-18 18-1.6-9.4-8.6-16.4-18-18C11.4 18.4 18.4 11.4 20 2Z" fill="currentColor"/></symbol>
+</svg>
+
+<div class="prog" id="prog" aria-hidden="true"></div>
+<nav class="nav" aria-label="Main"><div class="bar">
+ <a class="logo" href="#top" aria-label="miintocology. home"><svg viewBox="0 0 6360 914" fill="#2c2e2a"><use href="#wm"/></svg></a>
+ <div class="menu" id="menu"></div>
+ <a class="dds-btn dds-btn--filled dds-btn--small" href="#contact"><span class="dds-btn__inner"><span>Get in touch</span><span class="dds-btn__chip"><svg class="dds-btn__icon" aria-hidden="true"><use href="#arr"/></svg></span></span></a>
+</div></nav>
+
+<main id="top" class="wrap">
+
+ <!-- 00 · HERO -->
+ <section class="panel green hero" aria-labelledby="hero-h">
+  <div class="top"><span class="mono muted">Portfolio · 2026 edition</span><span class="avail mono"><i></i>Open to UI/UX &amp; EdTech projects</span></div>
+  <div class="word"><svg viewBox="0 0 6360 914" fill="#2c2e2a" role="img" aria-label="miintocology."><use href="#wm"/></svg><span class="orb" aria-hidden="true"><svg viewBox="0 0 40 40" style="color:#fff"><use href="#spark"/></svg></span></div>
+  <div class="intro">
+   <h1 id="hero-h">Meaningful digital experiences, from <em>insight</em> to interface.</h1>
+   <div class="r">
+    <p class="lead">Hi, I'm Dung, a UI/UX designer in EdTech. I bridge insight and creativity to make products that are both functional and emotionally engaging.</p>
+    <div class="acts" id="heroActs"></div>
+   </div>
+  </div>
+  <div class="chap-h"><span class="chip mono">The chapters</span></div>
+  <nav class="chapters" id="chapters" aria-label="Chapters"></nav>
+ </section>
+
+ <!-- 01 · ABOUT -->
+ <span class="anc" id="about" aria-hidden="true"></span>
+ <section class="panel" aria-labelledby="about-h">
+  <header class="sh">
+   <div><span class="k mono"><b>01</b>About</span><h2 id="about-h">Hello, I'm Dung.</h2></div>
+   <div class="r"><p class="lead">An open mind that likes to explore, with a background in research that keeps design decisions grounded.</p></div>
+  </header>
+  <div class="about">
+   <div class="card">
+    <span class="mono muted">(Summary)</span>
+    <p class="say">A UI/UX designer with expertise in <em>EdTech</em>, dedicated to crafting meaningful digital experiences. My background in <em>research</em> helps me bridge insight and creativity.</p>
+   </div>
+   <div class="nums" id="nums"></div>
+  </div>
+  <div class="tick"><span class="mono muted">Worked with</span><div class="tk" id="tk"></div></div>
+ </section>
+
+ <!-- 02 · EXPERIENCE -->
+ <span class="anc" id="experience" aria-hidden="true"></span>
+ <section class="panel paper" aria-labelledby="xp-h">
+  <header class="sh">
+   <div><span class="k mono"><b>02</b>Experience</span><h2 id="xp-h">4.5 years, three roles.</h2></div>
+   <div class="r"><p class="lead">From market research to illustration to leading UI/UX for EdTech ecosystems. Open a row to read more.</p></div>
+  </header>
+  <div class="xp" id="xp"></div>
+ </section>
+
+ <!-- 03 · WORK -->
+ <span class="anc" id="toolkit" aria-hidden="true"></span>
+ <section class="panel" aria-labelledby="tk-h">
+  <header class="sh">
+   <div><span class="k mono"><b>03</b>Toolkit</span><h2 id="tk-h">9 tools, two kits.</h2></div>
+   <div class="r"><p class="lead">Design tools for interfaces and illustration, data tools for research and analytics.</p></div>
+  </header>
+  <div class="kits" id="tkit"></div>
+ </section>
+
+ <span class="anc" id="work" aria-hidden="true"></span>
+ <section class="panel dark" aria-labelledby="work-h">
+  <header class="sh">
+   <div><span class="k mono"><b>04</b>Work</span><h2 id="work-h">Selected projects.</h2></div>
+   <div class="r"><p class="lead">Websites, portals and apps for education, plus illustration work. Filter by discipline.</p><div class="filters" id="filters" role="group" aria-label="Filter projects"></div></div>
+  </header>
+  <div class="bento" id="bento"></div>
+  <div class="idx" id="idx"></div>
+ </section>
+
+ <!-- 05 · CONTACT -->
+ <span class="anc" id="contact" aria-hidden="true"></span>
+ <section class="panel green" aria-labelledby="contact-h">
+  <header class="sh">
+   <div><span class="k mono"><b>05</b>Contact</span><h2 id="contact-h">Let's work together.</h2></div>
+   <div class="r"><p class="lead" style="color:var(--charcoal)">Have an EdTech product, a website or an illustration brief? Send a note and I'll reply soon.</p></div>
+  </header>
+  <div class="contact">
+   <div class="mailc">
+    <span class="mono">(Email)</span>
+    <span class="mail" id="mail">miinnt68@gmail.com</span>
+    <div class="acts" id="contactActs"></div>
+   </div>
+   <div class="links" id="links"></div>
+  </div>
+ </section>
+</main>
+
+<footer class="wrap"><div class="fbox">
+ <svg class="big" viewBox="0 0 6360 914" fill="#2c2e2a" aria-label="miintocology."><use href="#wm"/></svg>
+ <div class="row2"><span>© 2026 miintocology. · UI/UX · Illustration · Branding</span><nav id="fnav"></nav></div>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ARR='<svg class="dds-btn__icon" aria-hidden="true"><use href="#arr"/></svg>';
+const btn=(v,label,o={})=>{const inner=`<span class="dds-btn__inner"><span>${label}</span><span class="dds-btn__chip">${ARR}</span></span>`;const cls=`dds-btn dds-btn--${v} dds-btn--${o.s||'large'}`;return o.href?`<a class="${cls}" href="${o.href}">${inner}</a>`:`<button type="button" class="${cls}" id="${o.id||''}">${inner}</button>`};
+
+/* nav + chapters share one list */
+const SEC=[['about','01','About'],['experience','02','Experience'],['toolkit','03','Toolkit'],['work','04','Work'],['contact','05','Contact']];
+$('menu').innerHTML=SEC.map(s=>`<a href="#${s[0]}">${s[2]}</a>`).join('');
+$('fnav').innerHTML=SEC.map(s=>`<a href="#${s[0]}">${s[2]}</a>`).join('');
+/* dice faces: 1 to 5 dots, one more per chapter */
+const GLY=[[[20,20]],[[13,20],[27,20]],[[20,12],[13,26],[27,26]],[[13,13],[27,13],[13,27],[27,27]],[[12,12],[28,12],[20,20],[12,28],[28,28]]];
+$('chapters').innerHTML=SEC.map((s,i)=>`<a class="chap" href="#${s[0]}"><svg viewBox="0 0 40 40" aria-hidden="true">${GLY[i].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.2" fill="#2c2e2a"/>`).join('')}</svg><span><span class="mono n">${s[1]}</span><h3>${s[2]}</h3></span></a>`).join('');
+
+$('heroActs').innerHTML=btn('outlined','View work',{href:'#work'})+btn('ghost','About me',{href:'#about'});
+
+/* about */
+const CO=['Van Lang Group','UEH.ISB','Buzzmetrics','Ipsos','OnPoint'];
+const tkI=CO.map(c=>`<b>${c}</b><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#spark"/></svg>`).join('');
+$('tk').innerHTML=`<div class="tk-in" role="list" aria-label="${CO.join(', ')}">${tkI}</div><div class="tk-in" aria-hidden="true">${tkI}</div>`;
+$('nums').innerHTML=[['4.5','Years of experience'],['3','Roles'],['5','Companies'],['10','Projects']].map(n=>`<div><b data-n="${n[0]}">${n[0]}</b><span class="mono muted">${n[1]}</span></div>`).join('');
+
+/* experience (copy from the Figma portfolio) */
+const XP=[
+ ['UI/UX Designer','2 yrs','Van Lang Group 2025 · UEH.ISB 2026','I led the UI/UX design for VLU EdTech digital ecosystem, crafting cohesive, user-centered web experiences in 2025. In 2026, by integrating AI tools and managing "vibe coding" projects, I rapidly built and refined user interfaces for ISB Institutes. Through research, collaboration, and polished visuals, I consistently advanced overall UI/UX standards.'],
+ ['Research Executive','1.5 yrs','Buzzmetrics 2024 · Ipsos 2022','I have solid experience in managing market research and social analytics projects of various scales. I ensure everything runs smoothly, meets high standards, and delivers on time. My skills include creating project documentation, customized templates, and professional bilingual reports.'],
+ ['Graphic Designer & Illustrator','1 yr','OnPoint 2024 · Freelance 2024','Experienced in designing e-commerce assets and adapting product thumbnails using Photoshop, Illustrator, and AI tools based on provided Key Visuals. Additionally, I illustrated a children\'s poetry book, creating a book cover and 32 minimalist illustrations.']];
+$('xp').innerHTML=XP.map((x,i)=>`<div class="row" data-open="${i===0}"><button type="button" aria-expanded="${i===0}" aria-controls="xp${i}"><span class="mono">0${i+1}</span><h3>${esc(x[0])}</h3><span class="yrs mono">${esc(x[1])}</span><span class="tg"><svg aria-hidden="true"><use href="#arr"/></svg></span></button><div class="body" id="xp${i}"><div><div class="in"><span></span><span class="mono">${esc(x[2])}</span><p>${esc(x[3])}</p></div></div></div></div>`).join('');
+/* one row open at a time */
+$('xp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=b.parentElement,open=r.dataset.open!=='true';
+ [...$('xp').children].forEach(x=>{const on=x===r&&open;x.dataset.open=on;x.querySelector('button').setAttribute('aria-expanded',on)})});
+
+/* toolkit (from the Figma portfolio's toolkit list) */
+const TK=[['Design','Interfaces, illustration and motion',[['Figma','Fi','var(--green-500)'],['Procreate','Pr','var(--purple-300)'],['Adobe Illustrator','Ai','var(--yellow-400)'],['Adobe Photoshop','Ps','var(--cyan-200)'],['Adobe After Effects','Ae','var(--purple-100)'],['Affinity Designer','Af','var(--orange-100)']]],
+ ['Data','Research and analytics',[['Excel','Ex','var(--green-200)'],['SPSS','SP','var(--cyan-200)'],['Google UTM','UT','var(--yellow-100)']]]];
+$('tkit').innerHTML=TK.map(g=>`<div class="card kit"><div class="kit-h"><h3>${g[0]}</h3><span class="mono muted">${g[2].length} tools · ${g[1]}</span></div><div class="tools2">${g[2].map(t=>`<div class="tool"><span class="mg" style="background:${t[2]}">${t[1]}</span><b>${t[0]}</b></div>`).join('')}</div></div>`).join('');
+
+/* projects (names from the Figma portfolio index) */
+const PR=[['TCP Portal','UI/UX'],['Marketing Leadership Masterclass','UI/UX'],['ScholarMatch & UniMatch','UI/UX'],['ISI Website','UI/UX'],['VLU Websites','UI/UX'],['VLGo','UI/UX'],['UTSync','UI/UX'],['PBMS','UI/UX'],['Con Cà Con Kê','Illustration'],['Marketing Leadership Masterclass','Illustration'],['Branding','Soon'],['Logo','Soon']];
+const COL={'UI/UX':['var(--green-500)','var(--cyan-200)','var(--yellow-400)','var(--purple-300)'],'Illustration':['var(--purple-300)','var(--orange-100)'],'Soon':['var(--paper-200)']};
+const ACC=['var(--purple-300)','var(--green-500)','var(--orange-500)','var(--cyan-400)'];
+const lab=c=>c==='Soon'?'Coming soon':c;
+let filt='All';const cnt=PR.reduce((a,p)=>(a[p[1]]=(a[p[1]]||0)+1,a),{});
+$('filters').innerHTML=['All','UI/UX','Illustration','Soon'].map(f=>`<button type="button" data-f="${f}" aria-pressed="${f==='All'}">${f==='Soon'?'Branding & Logo':f}<span class="n">${f==='All'?PR.length:cnt[f]}</span></button>`).join('');
+const GO='<span class="go"><svg aria-hidden="true"><use href="#arr"/></svg></span>';
+const art=(p,i)=>p[1]==='Illustration'?'<span class="sh2" aria-hidden="true"><i></i><i></i></span>':p[1]==='Soon'?'':`<span class="mk" aria-hidden="true"><span class="tb"><i></i><i></i><i></i></span><span class="bd"><span><s></s><s></s><s></s><u style="background:${ACC[i%4]}"></u></span><em style="background:${ACC[(i+1)%4]}"></em></span></span>`;
+const render=()=>{const list=PR.map((p,i)=>[...p,i]).filter(p=>filt==='All'||p[1]===filt);const k={};
+ const bg=p=>{const c=COL[p[1]];k[p[1]]=(k[p[1]]||0)+1;return c[(k[p[1]]-1)%c.length]};
+ const top=list.slice(0,3),rest=list.slice(3);
+ $('bento').dataset.n=top.length;
+ $('bento').innerHTML=top.map((p,i)=>{const soon=p[1]==='Soon';return `<a class="pc${soon?' soon':''}" href="#work" style="${soon?'':`background-color:${bg(p)}`}"><span class="top"><span class="tag mono">${lab(p[1])}</span><span class="num">${String(p[2]+1).padStart(2,'0')}</span></span>${art(p,i)}<span class="bt"><span class="nm">${i===0?'<span class="mono">Featured</span>':''}<h3>${esc(p[0])}</h3></span>${GO}</span></a>`}).join('');
+ $('idx').hidden=!rest.length;
+ $('idx').innerHTML=`<div class="idx-h mono"><span>(Index) More projects</span><span>${rest.length}</span></div>`+rest.map(p=>`<a href="#work"><span class="mono">${String(p[2]+1).padStart(2,'0')}</span><h3><span class="sw" style="background:${bg(p)}"></span>${esc(p[0])}</h3><span class="tg2 mono">${lab(p[1])}</span>${GO}</a>`).join('')};
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;[...$('filters').children].forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+render();
+
+/* contact */
+$('contactActs').innerHTML=btn('outlined','Copy email',{id:'copy'});
+$('links').innerHTML=[['LinkedIn','Dung Nguyen'],['Behance','Dung Nguyễn']].map(l=>`<a href="#contact"><span><b>${l[0]}</b><small>${esc(l[1])}</small></span><span class="go"><svg aria-hidden="true"><use href="#arr"/></svg></span></a>`).join('');
+const toast=$('toast');let tt;const say=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1600)};
+$('copy').addEventListener('click',()=>{navigator.clipboard.writeText($('mail').textContent).then(()=>say('Email copied'),()=>say('Copy blocked: select the address above'))});
+
+/* active nav + scroll progress */
+const links=[...$('menu').children];
+const P=[...document.querySelectorAll('main>.panel')],A=SEC.map(s=>$(s[0])),bar=$('prog');
+const STICK=88;
+/* a tall panel sticks only once its bottom reaches the screen bottom, so all of it is read first */
+const tops=()=>P.forEach(el=>el.style.setProperty('--top',Math.min(STICK,innerHeight-el.offsetHeight-16)+'px'));
+const frame=()=>{const vh=innerHeight;
+ P.forEach((el,i)=>{const nx=P[i+1];let p=0;if(nx&&!reduce){p=(vh-nx.getBoundingClientRect().top)/(vh-STICK);p=Math.max(0,Math.min(1,p))}el.style.setProperty('--p',p.toFixed(3))});
+ let cur=-1;A.forEach((a,i)=>{if(a.getBoundingClientRect().top<vh*.5)cur=i});
+ links.forEach((l,i)=>l.setAttribute('aria-current',i===cur));
+ const m=document.documentElement.scrollHeight-vh;bar.style.setProperty('--sp',m>0?scrollY/m:0)};
+let raf;const tick=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)};
+addEventListener('scroll',tick,{passive:true});
+const pro=new ResizeObserver(()=>{tops();tick()});P.forEach(el=>pro.observe(el));tops();frame();
+
+/* reveal */
+if(!reduce){document.documentElement.classList.add('mo');
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ document.querySelectorAll('.sh,.chap,.about>*,.tick,.row,.kit,.contact>*').forEach(el=>{const sib=[...el.parentElement.children];el.style.setProperty('--d',(sib.indexOf(el)%6)*60+'ms');el.classList.add('rv');io.observe(el)});
+ setTimeout(()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>{if(el.getBoundingClientRect().top<innerHeight)el.classList.add('in')}),1200);
+}
+}
+</script>
+</body>
+</html>

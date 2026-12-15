@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miintocology styleguide</title>
+<meta name="claude:search" content="A calm, editorial styleguide for the miintocology. personal brand design system on cream paper with a faint dot texture. Visitors browse the logo, the grass-green, coral and bright secondary colour ramps with contrast badges, Space Grotesk, Manrope and IBM Plex Mono type, spacing, radius, texture and the pill button with an arrow chip. It has a floating white pill navigation, tilted colour cards in the hero and numbered chapter cards, like a modern brand guidelines site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{--green-50:#f4fbef;--green-100:#e6f6da;--green-200:#cdedb5;--green-300:#b0e38d;--green-400:#9edb76;--green-500:#8ed462;--green-600:#6db843;--green-700:#3f7a25;--green-800:#2e5b1b;--green-900:#1d3b11;--orange-50:#fff3ef;--orange-100:#ffe3da;--orange-200:#ffc4b5;--orange-300:#ffa08b;--orange-400:#ff8268;--orange-500:#ff6b4a;--orange-600:#e84f2e;--orange-700:#b83d22;--orange-800:#8a2e1a;--orange-900:#5c1f11;--cyan-50:#eef7ff;--cyan-100:#dcefff;--cyan-200:#b9dfff;--cyan-300:#82c6ff;--cyan-400:#2ba0ff;--cyan-500:#1488e6;--cyan-600:#0f6cb8;--cyan-700:#0c548f;--cyan-800:#093c66;--cyan-900:#062742;--red-50:#ffebeb;--red-100:#ffd7d7;--red-200:#ffafaf;--red-300:#ff8787;--red-400:#ff5f5f;--red-500:#ff3737;--red-600:#cc2c2c;--red-700:#992121;--red-800:#661616;--red-900:#330b0b;--purple-50:#fbf5ff;--purple-100:#f6e9ff;--purple-200:#efd9ff;--purple-300:#ebc1ff;--purple-400:#d9a0f5;--purple-500:#c47ce8;--purple-600:#a55bcc;--purple-700:#7f43a0;--purple-800:#5b2f73;--purple-900:#3a1e4a;--yellow-50:#fefde6;--yellow-100:#fdfac2;--yellow-200:#fbf387;--yellow-300:#f8ea45;--yellow-400:#f5e211;--yellow-500:#d6c40b;--yellow-600:#b09f08;--yellow-700:#857806;--yellow-800:#5a5104;--yellow-900:#3a3402;--slate-50:#f8fafc;--slate-100:#f1f5f9;--slate-200:#e2e8f0;--slate-300:#cbd5e1;--slate-400:#94a3b8;--slate-500:#64748b;--slate-600:#475569;--slate-700:#334155;--slate-800:#1e293b;--slate-900:#0f172a;--slate-950:#020617;--gray-50:#fafafa;--gray-100:#f5f5f5;--gray-200:#e5e5e5;--gray-300:#d4d4d4;--gray-400:#a3a3a3;--gray-500:#737373;--gray-600:#525252;--gray-700:#404040;--gray-800:#262626;--gray-900:#171717;--gray-950:#0a0a0a;--paper-50:#f6f1e7;--paper-100:#ede5d6;--paper-200:#ddd2bf;--charcoal:#2c2e2a;--white:#ffffff;--text-primary:#515a6e;--text-caption:#808695;--brand:#8ed462;--accent:#ff6b4a;--ink:#2c2e2a;--ink-muted:#525252;--surface:#f6f1e7;--surface-subtle:#ede5d6;--border:#ddd2bf;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;--space-16:64px;--space-20:80px;--space-24:96px;--space-32:128px;--space-40:160px;--space-48:192px;--space-56:224px;--space-64:256px;--container-sm:640px;--container-md:768px;--container-lg:1024px;--container-xl:1280px;--radius-sm:6px;--radius-md:12px;--radius-lg:24px;--radius-xl:40px;--radius-pill:999px;--shadow-xs:0 1px 2px 0 #0000000d;--shadow-sm:0 1px 3px 0 #00000000, 0 1px 2px 0 #0000000f;--shadow-md:0 4px 8px -2px #0000001a, 0 2px 4px -2px #0000000f;--shadow-lg:0 12px 16px -4px #00000014, 0 4px 6px -2px #00000008;--shadow-xl:0 20px 24px -4px #00000014, 0 8px 8px -4px #00000008;--shadow-2xl:0 24px 48px -12px #0000002e;--shadow-3xl:0 32px 64px -12px #00000024;--texture-dots:radial-gradient(rgba(44,46,42,.04) 0.5px, transparent 0.8px);--texture-dots-size:12px 12px;--texture-dots-light:radial-gradient(rgba(255,255,255,.08) 0.5px, transparent 0.8px);--font-display:"Space Grotesk", "Manrope", system-ui, sans-serif;--font-sans:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;--font-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;color-scheme:light;--ink:var(--charcoal);--muted:#5e5a52;--gap:16px;--pad:clamp(16px,3vw,40px)}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:100px}
+body{margin:0;color:var(--ink);font:400 16px/1.6 var(--font-sans);background-color:var(--paper-50);background-image:var(--texture-dots);background-size:var(--texture-dots-size);overflow-x:clip}
+a{color:inherit}
+svg{display:block}
+:focus-visible{outline:3px solid var(--orange-600);outline-offset:3px}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:700;letter-spacing:-.04em;line-height:1.02;margin:0}
+p{margin:0}
+code{font:500 .85em/1.4 var(--font-mono);background:var(--paper-100);padding:2px 6px;border-radius:6px}
+.wrap{max-width:1360px;margin:0 auto;padding:0 var(--pad)}
+.mono{font:500 12px/16px var(--font-mono);letter-spacing:.06em;text-transform:uppercase}
+.muted{color:var(--muted)}
+
+/* Button (shared with the design system bundle) */
+/* Button: a flat pill with a round arrow chip. No strokes, no shadows, no 3D base. */
+.dds-btn{display:inline-flex;align-items:center;justify-content:center;font-family:var(--font-sans);font-size:15px;line-height:20px;font-weight:700;color:var(--charcoal);background:var(--green-500);border:0;border-radius:var(--radius-pill);cursor:pointer;white-space:nowrap;transition:background-color .2s,color .2s}
+.dds-btn__inner{display:inline-flex;align-items:center;gap:12px}
+.dds-btn__chip{display:grid;place-items:center;flex:none;border-radius:999px;background:var(--charcoal);color:#fff;overflow:hidden}
+.dds-btn__icon{width:12px;height:12px;flex:none;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.dds-btn:hover .dds-btn__icon,.dds-btn.is-hover .dds-btn__icon{transform:translateX(3px)}
+.dds-btn:focus-visible{outline:3px solid var(--orange-600);outline-offset:3px}
+/* sizes: 56 / 48 / 40 / 32 */
+.dds-btn--large{padding:18px 28px}.dds-btn--large .dds-btn__chip{width:40px;height:40px}
+.dds-btn--medium{padding:14px 24px}.dds-btn--medium .dds-btn__chip{width:34px;height:34px}
+.dds-btn--small{padding:10px 18px;font-size:14px}.dds-btn--small .dds-btn__chip{width:28px;height:28px}
+.dds-btn--tiny{padding:7px 14px;font-size:13px;line-height:18px}.dds-btn--tiny .dds-btn__chip{width:22px;height:22px}.dds-btn--tiny .dds-btn__icon{width:10px;height:10px}
+.dds-btn--large.dds-btn--chip-right{padding:8px 8px 8px 26px}.dds-btn--large.dds-btn--chip-left{padding:8px 26px 8px 8px}
+.dds-btn--medium.dds-btn--chip-right{padding:7px 7px 7px 22px}.dds-btn--medium.dds-btn--chip-left{padding:7px 22px 7px 7px}
+.dds-btn--small.dds-btn--chip-right{padding:6px 6px 6px 18px}.dds-btn--small.dds-btn--chip-left{padding:6px 18px 6px 6px}
+.dds-btn--tiny.dds-btn--chip-right{padding:5px 5px 5px 12px}.dds-btn--tiny.dds-btn--chip-left{padding:5px 12px 5px 5px}
+/* radius */
+.dds-btn--rpill{border-radius:var(--radius-pill)}.dds-btn--r4{border-radius:var(--radius-sm)}.dds-btn--r8{border-radius:var(--radius-md)}.dds-btn--r16,.dds-btn--r32{border-radius:var(--radius-lg)}
+/* filled: green pill, charcoal chip */
+.dds-btn--filled:hover,.dds-btn--filled.is-hover{background:var(--green-400)}
+.dds-btn--filled:active,.dds-btn--filled.is-pressed{background:var(--green-600)}
+/* outlined (Figma name kept): white pill, green chip */
+.dds-btn--outlined{background:#fff}
+.dds-btn--outlined .dds-btn__chip{background:var(--green-500);color:var(--charcoal)}
+.dds-btn--outlined:hover,.dds-btn--outlined.is-hover{background:var(--green-50)}
+.dds-btn--outlined:active,.dds-btn--outlined.is-pressed{background:var(--green-100)}
+/* ghost: cream pill, charcoal chip */
+.dds-btn--ghost{background:var(--paper-100)}
+.dds-btn--ghost:hover,.dds-btn--ghost.is-hover{background:#e6dccb}
+.dds-btn--ghost:active,.dds-btn--ghost.is-pressed{background:var(--paper-200)}
+/* text: underlined link with a small arrow */
+.dds-btn--text{background:none;border-radius:0;padding-left:2px!important;padding-right:2px!important;text-decoration:underline;text-decoration-color:var(--green-500);text-decoration-thickness:2px;text-underline-offset:6px}
+.dds-btn--text .dds-btn__inner{gap:6px}
+.dds-btn--text:hover,.dds-btn--text.is-hover{color:var(--green-800);text-decoration-color:var(--green-700)}
+.dds-btn--text:active,.dds-btn--text.is-pressed{color:var(--green-900)}
+/* disabled */
+.dds-btn:disabled{background:var(--paper-100);color:#8c8579;cursor:not-allowed}
+.dds-btn:disabled .dds-btn__chip{background:var(--paper-200);color:#8c8579}
+.dds-btn:disabled .dds-btn__icon{transform:none}
+.dds-btn--text:disabled{background:none;text-decoration-color:var(--paper-200)}
+/* loading: a small spinning ring */
+.dds-btn__loader{display:inline-grid;place-items:center;width:20px;height:20px}
+.dds-btn__loader::before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:dds-spin .8s linear infinite}
+@keyframes dds-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.dds-btn__loader::before{animation:none}.dds-btn,.dds-btn__icon{transition:none}}
+
+
+/* nav: floating white pill */
+.nav{position:sticky;top:12px;z-index:20;margin:12px auto 0;max-width:1360px;padding:0 12px}
+.nav .bar{display:flex;align-items:center;gap:16px;background:#fff;border-radius:var(--radius-pill);padding:8px 8px 8px 22px;min-height:60px}
+.brand{flex:none;width:150px}.brand svg{width:100%;height:auto}
+.links{display:flex;gap:2px;flex:1;justify-content:center;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;font-weight:600;font-size:14px;padding:9px 14px;border-radius:var(--radius-pill)}
+.links a:hover{background:var(--paper-100)}
+.links a[aria-current=page]{background:var(--charcoal);color:#fff}
+
+/* sections */
+.view{padding:56px 0 24px}
+.view[hidden]{display:none}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;padding-bottom:28px;margin-bottom:28px;border-bottom:1px solid var(--paper-200)}
+.head h2{font-size:clamp(40px,5vw,72px)}
+.head p{color:var(--muted);max-width:56ch;justify-self:end}
+.kick{display:block;margin-bottom:14px;color:var(--green-800)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 28px}
+.tabs button{font:600 14px/1 var(--font-sans);color:var(--ink);background:#fff;border:0;border-radius:var(--radius-pill);padding:11px 18px;cursor:pointer}
+.tabs button:hover{background:var(--green-50)}
+.tabs button[aria-selected=true]{background:var(--green-500)}
+.panel[hidden]{display:none}
+.card{background:#fff;border-radius:var(--radius-lg)}
+.sub{font-size:28px;margin:40px 0 12px}
+.note{color:var(--muted);font-size:14px;max-width:72ch;margin-top:24px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center;padding:72px 0 56px}
+.hero h1{font-size:min(112px,13.5cqw);white-space:nowrap}.hero>div:first-child{container-type:inline-size}
+.hero h1 .dot{color:var(--green-700)}
+.hero p{font-size:clamp(17px,1.5vw,21px);color:var(--muted);max-width:44ch;margin:24px 0 32px}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.stack{position:relative;height:380px}
+.tile{position:absolute;width:38%;aspect-ratio:4/5;border-radius:var(--radius-xl);padding:20px;display:flex;flex-direction:column;justify-content:space-between;background-image:var(--texture-dots);background-size:var(--texture-dots-size)}
+.tile b{font:700 clamp(18px,1.9vw,28px)/1.05 var(--font-display);letter-spacing:-.04em}
+.tile:nth-child(1){left:0;top:40px;background-color:var(--purple-300);transform:rotate(-6deg)}
+.tile:nth-child(2){left:31%;top:0;background-color:var(--green-500);transform:rotate(2deg)}
+.tile:nth-child(3){right:0;top:56px;background-color:var(--orange-500);transform:rotate(7deg)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--paper-200);border-bottom:1px solid var(--paper-200)}
+.stats div{padding:22px 20px;display:flex;flex-direction:column;gap:6px}
+.stats div+div{border-left:1px solid var(--paper-200)}
+.stats b{font:700 44px/1 var(--font-display);letter-spacing:-.04em}
+.chapters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);margin-top:40px}
+.chap{display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:210px;padding:24px;text-decoration:none;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.chap h3{font-size:30px}
+.chap p{font-size:14px;color:var(--muted)}
+.chap .row{display:flex;justify-content:space-between;align-items:center}
+.chap .go{width:34px;height:34px;border-radius:50%;background:var(--paper-100);display:grid;place-items:center;transition:background-color .2s}
+.chap .go svg{width:12px;height:12px}
+@media(hover:hover){.chap:hover{transform:translateY(-4px)}.chap:hover .go{background:var(--green-500)}}
+
+/* logo */
+.logos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.ltile{border-radius:var(--radius-lg);overflow:hidden;background:#fff}
+.stage{display:grid;place-items:center;aspect-ratio:2.3/1;padding:40px}
+.stage svg{width:min(76%,440px);height:auto}
+.meta{padding:16px 20px;display:flex;justify-content:space-between;gap:12px;font-size:14px}
+.meta span{color:var(--muted)}
+.clear{margin-top:var(--gap);border-radius:var(--radius-lg);background:#fff;padding:40px;display:grid;place-items:center}
+.clear div{padding:36px;background:var(--paper-50);border-radius:var(--radius-md);outline:2px dashed var(--orange-500);outline-offset:-2px}
+.clear svg{width:280px;height:auto}
+
+/* colour */
+.ratio{display:flex;height:56px;border-radius:var(--radius-md);overflow:hidden;margin-bottom:8px}
+.ratio i{display:flex;align-items:center;padding:0 16px;font-style:normal}
+.sw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.sw{display:flex;flex-direction:column;border:0;padding:0;border-radius:var(--radius-md);overflow:hidden;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.sw .c{height:92px;display:flex;align-items:flex-end;padding:10px 12px}
+.sw .c span{font:500 11px/1 var(--font-mono);background:rgba(255,255,255,.75);color:var(--charcoal);padding:4px 7px;border-radius:99px}
+.sw .i{padding:12px}
+.sw b{display:block;font-size:14px}
+.sw code{background:none;padding:0;color:var(--muted);font-size:12px}
+.sw p{font-size:12px;line-height:1.45;color:var(--muted);margin-top:6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ramp-h{display:flex;align-items:baseline;gap:12px;margin:32px 0 12px}
+.ramp-h h4{font-size:24px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--charcoal);color:#fff;font-size:14px;padding:10px 18px;border-radius:99px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
+.toast.on{opacity:1}
+
+/* type */
+.faces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.face{padding:28px;display:flex;flex-direction:column;gap:18px;min-height:320px}
+.face .ag{font-size:120px;line-height:.9}
+.face .set{font-size:15px;line-height:1.6;overflow-wrap:anywhere}
+.face.d{background-color:var(--green-500);background-image:var(--texture-dots);background-size:var(--texture-dots-size)}
+.trow{display:grid;grid-template-columns:140px minmax(0,1fr) 240px;gap:24px;align-items:center;padding:20px 0;border-bottom:1px solid var(--paper-200)}
+.trow .v{font-size:13px;color:var(--muted);text-align:right}
+
+/* layout */
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar{display:grid;grid-template-columns:110px 70px minmax(0,1fr);gap:16px;align-items:center;font-size:14px}
+.bar i{display:block;height:14px;border-radius:99px;background:var(--green-500)}
+.bar code{background:none;padding:0;color:var(--muted)}
+.gdemo{margin-bottom:28px}
+.gdemo h4{font-size:22px;margin-bottom:4px}
+.gframe{background:#fff;border-radius:var(--radius-lg);padding:16px;margin-top:12px}
+.gcols{display:grid;height:96px;margin:0 auto}
+.gcols i{background:var(--green-100);border-radius:6px}
+.radii{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--gap)}
+.radii div{background:#fff;border-radius:var(--radius-lg);padding:16px;font-size:14px}
+.radii i{display:block;height:100px;background:var(--green-100);margin-bottom:12px}
+
+/* effects */
+.tex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.tex div{border-radius:var(--radius-lg);min-height:220px;padding:24px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;background-size:var(--texture-dots-size)}
+.tex .t1{background-color:var(--paper-50);background-image:var(--texture-dots)}
+.tex .t2{background-color:var(--charcoal);background-image:var(--texture-dots-light);color:#fff}
+.tex .t2 .muted{color:#d6d1c6}
+.shadows{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:28px;padding:28px;background:#fff;border-radius:var(--radius-lg)}
+.shadows div{background:#fff;border-radius:16px;height:140px;padding:16px;font-weight:600;font-size:14px;display:flex;flex-direction:column;justify-content:space-between}
+.shadows small{font-weight:400;font-size:12px;color:var(--muted)}
+.grads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.grads div{background:#fff;border-radius:var(--radius-lg);overflow:hidden}
+.grads i{display:block;height:120px}
+.grads p{padding:12px 16px;font-size:13px;color:var(--muted)}
+.grads b{display:block;color:var(--ink)}
+
+/* components */
+.comp{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:start}
+.side{position:sticky;top:100px;background:#fff;border-radius:var(--radius-lg);padding:12px}
+.side .g{padding:10px 12px 6px;color:var(--muted)}
+.side a{display:block;text-decoration:none;font-size:14px;padding:8px 12px;border-radius:var(--radius-md)}
+.side a:hover{background:var(--paper-100)}
+.boxes{display:flex;flex-direction:column;gap:var(--gap)}
+.box{background:#fff;border-radius:var(--radius-lg);overflow:hidden}
+.box header{padding:22px 24px 0}
+.box h3{font-size:26px}
+.box header p{font-size:14px;color:var(--muted);margin-top:6px}
+.demo{margin:18px;padding:28px;border-radius:var(--radius-md);background-color:var(--paper-50);background-image:var(--texture-dots);background-size:var(--texture-dots-size);display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.box .spec{padding:0 24px 22px;font-size:14px;color:var(--muted)}
+.matrix{overflow-x:auto}
+.matrix table{border-collapse:collapse}
+.matrix th{text-align:left;padding:0 18px 10px 0;color:var(--muted)}
+.matrix td{padding:6px 18px 6px 0}
+.matrix td:first-child{padding-right:24px}
+/* carousel component */
+.car{width:100%}
+.car-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.car-top b{font:700 24px/1 var(--font-display);letter-spacing:-.04em}
+.arrows{display:flex;gap:8px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:0;background:#fff;cursor:pointer;display:grid;place-items:center;color:var(--ink);transition:background-color .2s}
+.arrows button:last-child{background:var(--green-500)}
+.arrows button:hover:not(:disabled){background:var(--green-400)}
+.arrows button:disabled{opacity:.4;cursor:default}
+.arrows svg{width:14px;height:14px}
+.arrows button:first-child svg{transform:scaleX(-1)}
+.track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 32px)/3);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{scroll-snap-align:start;border-radius:var(--radius-lg);overflow:hidden;background:#fff}
+.slide .art{height:130px;display:flex;align-items:flex-end;padding:14px;background-image:var(--texture-dots);background-size:var(--texture-dots-size)}
+.slide p{padding:12px 16px;font-weight:600;font-size:15px}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:14px}
+.dots button{width:8px;height:8px;border-radius:99px;border:0;padding:0;background:var(--paper-200);cursor:pointer;transition:width .25s,background-color .25s}
+.dots button[aria-current=true]{width:24px;background:var(--charcoal)}
+
+/* guidelines */
+.dd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.dd>div{background:#fff;border-radius:var(--radius-lg);overflow:hidden}
+.dd .ex{margin:16px;border-radius:var(--radius-md);background:var(--paper-50);padding:24px;min-height:120px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.dd .t{padding:0 20px 20px;font-size:14px;color:var(--muted)}
+.dd .t b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+.dd .tag{display:inline-block;margin-bottom:8px;padding:4px 10px;border-radius:99px}
+.do .tag{background:var(--green-100);color:var(--green-900)}
+.dont .tag{background:var(--red-100);color:var(--red-800)}
+
+footer{margin-top:72px;border-top:1px solid var(--paper-200)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:28px;padding-bottom:40px;font-size:14px}
+footer nav{display:flex;gap:16px;flex-wrap:wrap}
+footer a{text-decoration:none;color:var(--muted)}footer a:hover{color:var(--ink)}
+
+@media(max-width:1180px){.nav .bar{flex-wrap:wrap;border-radius:var(--radius-lg);padding:10px 10px 6px 18px}.links{order:3;flex-basis:100%;justify-content:flex-start}.chapters{grid-template-columns:repeat(2,minmax(0,1fr))}.faces{grid-template-columns:minmax(0,1fr)}.face{min-height:0}}
+@media(max-width:1024px){.hero{grid-template-columns:minmax(0,1fr)}.stack{height:340px;max-width:560px}.head{grid-template-columns:minmax(0,1fr)}.head p{justify-self:start}.comp{grid-template-columns:minmax(0,1fr)}.side{position:static;display:flex;flex-wrap:wrap;gap:2px}.side .g{width:100%}.radii{grid-template-columns:repeat(3,minmax(0,1fr))}.grads{grid-template-columns:repeat(2,minmax(0,1fr))}.track{grid-auto-columns:calc((100% - 16px)/2)}.trow{grid-template-columns:120px minmax(0,1fr)}.trow .v{grid-column:2;text-align:left}}
+@media(max-width:600px){.brand{width:130px}.nav .fig{display:none}.view{padding-top:36px}.hero{padding:40px 0 32px;gap:24px}.stack{height:280px}.tile{padding:16px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(3){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--paper-200)}.stats b{font-size:34px}.chapters,.logos,.dd,.tex,.grads{grid-template-columns:minmax(0,1fr)}.radii{grid-template-columns:repeat(2,minmax(0,1fr))}.track{grid-auto-columns:84%}.trow{grid-template-columns:minmax(0,1fr);gap:6px}.trow .v{grid-column:1}.bar{grid-template-columns:78px 52px minmax(0,1fr)}.face .ag{font-size:88px}.demo{margin:12px;padding:18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ===== motion ===== */
+.mo .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.mo .rv.in{opacity:1;transform:none}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.hero h1 .w>span{display:inline-block}
+.mo .hero h1 .w>span{transform:translateY(110%);animation:mo-rise 1s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*70ms + .1s)}
+@keyframes mo-rise{to{transform:none}}
+.mo .hero .acts,.mo .hero p,.mo .avail,.mo .hero .kick{animation:mo-fade .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:.45s}
+@keyframes mo-fade{from{opacity:0;transform:translateY(16px)}}
+.stack{perspective:1000px}
+.tile{--r:0deg;--px:0px;--py:0px;transform:translate(var(--px),var(--py)) rotate(var(--r))!important;transition:transform .6s cubic-bezier(.2,.8,.2,1),z-index 0s;cursor:pointer;will-change:transform}
+.tile:nth-child(1){--r:-6deg}.tile:nth-child(2){--r:2deg}.tile:nth-child(3){--r:7deg}
+.mo .tile{animation:mo-bob 6s ease-in-out infinite,mo-drop 1.1s cubic-bezier(.2,.9,.25,1.2) backwards}
+.mo .tile:nth-child(1){animation-delay:0s,.2s}.mo .tile:nth-child(2){animation-delay:-2s,.32s}.mo .tile:nth-child(3){animation-delay:-4s,.44s}
+@keyframes mo-bob{50%{translate:0 -12px}}
+@keyframes mo-drop{from{opacity:0;translate:0 80px;scale:.85}}
+.tile:hover{--r:0deg!important;z-index:3;scale:1.04}
+.tilt{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.tilt.on{transition:transform .12s linear}
+.mag{transition:transform .4s cubic-bezier(.2,.8,.2,1)!important}
+/* marquee */
+.cos ul.mq{flex-wrap:nowrap;justify-content:flex-start;gap:0;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.cos ul.mq .mq-in{display:flex;gap:56px;padding-right:56px;flex:none;animation:mo-mq 28s linear infinite}
+.cos ul.mq:hover .mq-in{animation-play-state:paused}
+@keyframes mo-mq{to{transform:translateX(-100%)}}
+.cos li{transition:color .2s}.cos li:hover{color:var(--green-700)}
+/* skill icon morph */
+.skill .ic{transition:border-radius .5s cubic-bezier(.2,.8,.2,1),transform .5s cubic-bezier(.2,.8,.2,1)}
+.skill:hover .ic{border-radius:50%;transform:rotate(90deg) scale(1.12)}
+/* project cards pop in on filter */
+.mo .track>*{animation:mo-pop .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--k,0)*55ms)}
+@keyframes mo-pop{from{opacity:0;transform:translateY(24px) scale(.96)}}
+.proj .th b{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.proj:hover .th b{transform:scale(1.15) rotate(-4deg)}
+/* scroll progress inside the nav pill */
+.nav .bar{position:relative;overflow:hidden}
+.nav .bar::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--green-500);transform-origin:0 50%;transform:scaleX(var(--sp,0))}
+@media(prefers-reduced-motion:reduce){.mo .rv{opacity:1;transform:none}.mo .tile,.mo .track>*,.mo .hero h1 .w>span{animation:none;transform:none}.cos ul.mq .mq-in{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="wm" viewBox="70 270 6360 914"><path fill-rule="evenodd" d="M70 984V488H194V542H212Q225 517 255.0 498.5Q285 480 334 480Q387 480 419.0 500.5Q451 521 468 554H486Q503 522 534.0 501.0Q565 480 622 480Q668 480 705.5 499.5Q743 519 765.5 558.5Q788 598 788 658V984H662V667Q662 626 641.0 605.5Q620 585 582 585Q539 585 515.5 612.5Q492 640 492 691V984H366V667Q366 626 345.0 605.5Q324 585 286 585Q243 585 219.5 612.5Q196 640 196 691V984ZM904 984V488H1030V984ZM967 430Q933 430 909.5 408.0Q886 386 886 350Q886 314 909.5 292.0Q933 270 967 270Q1002 270 1025.0 292.0Q1048 314 1048 350Q1048 386 1025.0 408.0Q1002 430 967 430ZM1150 984V488H1276V984ZM1213 430Q1179 430 1155.5 408.0Q1132 386 1132 350Q1132 314 1155.5 292.0Q1179 270 1213 270Q1248 270 1271.0 292.0Q1294 314 1294 350Q1294 386 1271.0 408.0Q1248 430 1213 430ZM1396 984V488H1520V553H1538Q1550 527 1583.0 503.5Q1616 480 1683 480Q1741 480 1784.5 506.5Q1828 533 1852.0 579.5Q1876 626 1876 688V984H1750V698Q1750 642 1722.5 614.0Q1695 586 1644 586Q1586 586 1554.0 624.5Q1522 663 1522 732V984ZM2182 984Q2133 984 2102.5 953.5Q2072 923 2072 872V592H1948V488H2072V334H2198V488H2334V592H2198V850Q2198 880 2226 880H2322V984ZM2664 998Q2590 998 2531.0 968.0Q2472 938 2438.0 881.0Q2404 824 2404 744V728Q2404 648 2438.0 591.0Q2472 534 2531.0 504.0Q2590 474 2664 474Q2738 474 2797.0 504.0Q2856 534 2890.0 591.0Q2924 648 2924 728V744Q2924 824 2890.0 881.0Q2856 938 2797.0 968.0Q2738 998 2664 998ZM2664 886Q2722 886 2760.0 848.5Q2798 811 2798 741V731Q2798 661 2760.5 623.5Q2723 586 2664 586Q2606 586 2568.0 623.5Q2530 661 2530 731V741Q2530 811 2568.0 848.5Q2606 886 2664 886ZM3253 998Q3181 998 3122.5 968.0Q3064 938 3030.0 881.0Q2996 824 2996 743V729Q2996 648 3030.0 591.0Q3064 534 3122.5 504.0Q3181 474 3253 474Q3324 474 3375.0 499.0Q3426 524 3457.5 567.5Q3489 611 3499 666L3377 692Q3373 662 3359.0 638.0Q3345 614 3319.5 600.0Q3294 586 3256 586Q3218 586 3187.5 602.5Q3157 619 3139.5 651.5Q3122 684 3122 731V741Q3122 788 3139.5 820.5Q3157 853 3187.5 869.5Q3218 886 3256 886Q3313 886 3342.5 856.5Q3372 827 3380 779L3502 808Q3489 861 3457.5 904.5Q3426 948 3375.0 973.0Q3324 998 3253 998ZM3822 998Q3748 998 3689.0 968.0Q3630 938 3596.0 881.0Q3562 824 3562 744V728Q3562 648 3596.0 591.0Q3630 534 3689.0 504.0Q3748 474 3822 474Q3896 474 3955.0 504.0Q4014 534 4048.0 591.0Q4082 648 4082 728V744Q4082 824 4048.0 881.0Q4014 938 3955.0 968.0Q3896 998 3822 998ZM3822 886Q3880 886 3918.0 848.5Q3956 811 3956 741V731Q3956 661 3918.5 623.5Q3881 586 3822 586Q3764 586 3726.0 623.5Q3688 661 3688 731V741Q3688 811 3726.0 848.5Q3764 886 3822 886ZM4178 984V284H4304V984ZM4660 998Q4586 998 4527.0 968.0Q4468 938 4434.0 881.0Q4400 824 4400 744V728Q4400 648 4434.0 591.0Q4468 534 4527.0 504.0Q4586 474 4660 474Q4734 474 4793.0 504.0Q4852 534 4886.0 591.0Q4920 648 4920 728V744Q4920 824 4886.0 881.0Q4852 938 4793.0 968.0Q4734 998 4660 998ZM4660 886Q4718 886 4756.0 848.5Q4794 811 4794 741V731Q4794 661 4756.5 623.5Q4719 586 4660 586Q4602 586 4564.0 623.5Q4526 661 4526 731V741Q4526 811 4564.0 848.5Q4602 886 4660 886ZM4992 738V722Q4992 644 5023.0 588.5Q5054 533 5105.5 503.5Q5157 474 5218 474Q5286 474 5321.0 498.0Q5356 522 5372 548H5390V488H5514V1072Q5514 1123 5484.0 1153.5Q5454 1184 5404 1184H5072V1074H5360Q5388 1074 5388 1044V915H5370Q5360 931 5342.0 947.5Q5324 964 5294.0 975.0Q5264 986 5218 986Q5157 986 5105.5 956.5Q5054 927 5023.0 871.5Q4992 816 4992 738ZM5254 876Q5312 876 5351.0 839.0Q5390 802 5390 735V725Q5390 657 5351.5 620.5Q5313 584 5254 584Q5196 584 5157.0 620.5Q5118 657 5118 725V735Q5118 802 5157.0 839.0Q5196 876 5254 876ZM5688 1184V1074H5958Q5986 1074 5986 1044V919H5968Q5960 936 5943.0 953.0Q5926 970 5897.0 981.0Q5868 992 5823 992Q5765 992 5721.5 965.5Q5678 939 5654.0 892.0Q5630 845 5630 784V488H5756V774Q5756 830 5783.5 858.0Q5811 886 5862 886Q5920 886 5952.0 847.5Q5984 809 5984 740V488H6110V1072Q6110 1123 6080.0 1153.5Q6050 1184 6000 1184ZM6170 854a130 130 0 1 0 260 0a130 130 0 1 0 -260 0Z M6226 854a74 74 0 1 0 148 0a74 74 0 1 0 -148 0Z"/></symbol>
+ <symbol id="arr" viewBox="0 0 12 12"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<nav class="nav" aria-label="Styleguide"><div class="bar">
+ <a class="brand" href="#tong-quan" aria-label="miintocology. · Tổng quan"><svg viewBox="0 0 6360 914" fill="#2c2e2a"><use href="#wm"/></svg></a>
+ <div class="links" id="links"></div>
+ <a class="dds-btn dds-btn--outlined dds-btn--small dds-btn--rpill dds-btn--chip-right fig" href="https://www.figma.com/design/gqePlTrGLJklMFstmUzsZy" target="_blank" rel="noopener" style="text-decoration:none;background:var(--paper-100)"><span class="dds-btn__inner"><span class="dds-btn__label">Figma</span><span class="dds-btn__chip"><svg class="dds-btn__icon" aria-hidden="true"><use href="#arr"/></svg></span></span></a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- OVERVIEW -->
+<div data-view="tong-quan">
+ <section class="hero" aria-label="Giới thiệu">
+  <div>
+   <span class="mono kick">Design system · 2026</span>
+   <h1>miintocology<span class="dot">.</span></h1>
+   <p>Hệ thống thiết kế cho thương hiệu cá nhân: xanh cỏ làm bản sắc trên nền giấy kem, chữ Space Grotesk, nhãn mono và màu phụ tươi, phẳng, thân thiện.</p>
+   <div class="acts" id="heroActs"></div>
+  </div>
+  <div class="stack" aria-hidden="true">
+   <div class="tile"><span class="mono">purple-300</span><b>Secondary</b></div>
+   <div class="tile"><span class="mono">green-500</span><b>Brand</b></div>
+   <div class="tile"><span class="mono">orange-500</span><b>Accent</b></div>
+  </div>
+ </section>
+ <div class="stats" id="stats"></div>
+ <div class="chapters" id="chapters"></div>
+</div>
+
+<!-- LOGO -->
+<section class="view" data-view="logo" hidden>
+ <div class="head"><div><span class="mono kick">01 · Foundation</span><h2>Logo</h2></div><p>Chữ “miintocology.” viết thường bằng Space Grotesk Bold, đã chuyển thành nét vẽ. Dấu chấm cuối là một vòng tròn rỗng. Ba màu mực: trắng, xanh đậm và than chì.</p></div>
+ <div class="logos">
+  <div class="ltile"><div class="stage" style="background:var(--green-500)"><svg viewBox="0 0 6360 914" fill="#2c2e2a"><use href="#wm"/></svg></div><div class="meta"><b>Than chì trên xanh cỏ</b><span>logo-ink.svg</span></div></div>
+  <div class="ltile"><div class="stage" style="background:var(--charcoal)"><svg viewBox="0 0 6360 914" fill="#fff"><use href="#wm"/></svg></div><div class="meta"><b>Trắng trên than chì</b><span>logo-white.svg</span></div></div>
+  <div class="ltile"><div class="stage" style="background:#fff"><svg viewBox="0 0 6360 914" fill="#3f7a25"><use href="#wm"/></svg></div><div class="meta"><b>Xanh đậm trên trắng</b><span>logo-green.svg</span></div></div>
+  <div class="ltile"><div class="stage" style="background-color:var(--paper-50);background-image:var(--texture-dots);background-size:var(--texture-dots-size)"><svg viewBox="0 0 6360 914" fill="#2c2e2a"><use href="#wm"/></svg></div><div class="meta"><b>Than chì trên giấy kem</b><span>logo-ink.svg</span></div></div>
+ </div>
+ <h3 class="sub">Khoảng trống an toàn</h3>
+ <p class="muted">Chừa khoảng trống ít nhất bằng chiều cao của logo ở mọi phía. Không kéo giãn, không viết hoa, không tô đặc dấu chấm.</p>
+ <div class="clear"><div><svg viewBox="0 0 6360 914" fill="#2c2e2a"><use href="#wm"/></svg></div></div>
+</section>
+
+<!-- COLOUR -->
+<section class="view" data-view="mau-sac" hidden>
+ <div class="head"><div><span class="mono kick">02 · Foundation</span><h2>Màu sắc</h2></div><p>Xanh cỏ chủ đạo, giấy kem làm nền, than chì cho chữ, coral làm điểm nhấn, lilac · sky · sun làm màu phụ. Bấm một ô để chép mã hex.</p></div>
+ <div class="ratio" aria-label="Tỉ lệ 50 / 40 / 10"><i class="mono" style="flex:50;background:var(--green-500)">50 · green</i><i class="mono" style="flex:40;background:var(--paper-100)">40 · cream</i><i class="mono" style="flex:10;background:var(--orange-500)">10</i></div>
+ <p class="muted" style="font-size:14px;margin-bottom:28px">Tỉ lệ diện tích trên một màn hình.</p>
+ <div class="tabs" role="tablist" data-tabs>
+  <button role="tab" aria-selected="true" data-p="c1">Brand</button><button role="tab" aria-selected="false" data-p="c2">Accent</button><button role="tab" aria-selected="false" data-p="c3">Secondary</button><button role="tab" aria-selected="false" data-p="c4">Neutral</button><button role="tab" aria-selected="false" data-p="c5">Ngữ nghĩa</button>
+ </div>
+ <div class="panel" id="c1"></div><div class="panel" id="c2" hidden></div><div class="panel" id="c3" hidden></div><div class="panel" id="c4" hidden></div><div class="panel" id="c5" hidden></div>
+</section>
+
+<!-- TYPE -->
+<section class="view" data-view="chu" hidden>
+ <div class="head"><div><span class="mono kick">03 · Typography</span><h2>Chữ</h2></div><p>Ba họ chữ, mỗi họ một việc: Space Grotesk cho tiêu đề, Manrope cho nội dung và giao diện, IBM Plex Mono cho nhãn nhỏ. Cả ba có đủ tiếng Việt.</p></div>
+ <div class="faces">
+  <div class="card face d"><span class="mono">Display · Space Grotesk 700</span><div class="ag" style="font-family:var(--font-display);font-weight:700;letter-spacing:-.04em">Ag</div><div class="set" style="font-family:var(--font-display);font-weight:700">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz 0123456789<br>Ăâêôơư đ — Hệ sinh thái dọc mùng</div></div>
+  <div class="card face"><span class="mono">Text · Manrope 400–800</span><div class="ag" style="font-weight:700">Ag</div><div class="set">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz 0123456789<br>Ăâêôơư đ — Hệ sinh thái dọc mùng</div></div>
+  <div class="card face"><span class="mono">Label · IBM Plex Mono 500</span><div class="ag" style="font-family:var(--font-mono);font-weight:500">Ag</div><div class="set" style="font-family:var(--font-mono);font-weight:500">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz 0123456789<br>Ăâêôơư đ — Hệ sinh thái dọc mùng</div></div>
+ </div>
+ <h3 class="sub">Thang chữ</h3>
+ <div id="scale"></div>
+</section>
+
+<!-- LAYOUT -->
+<section class="view" data-view="layout" hidden>
+ <div class="head"><div><span class="mono kick">04 · Layout</span><h2>Spacing, lưới &amp; bo góc</h2></div><p>Lưới 4px, 4 khổ container, lưới cột cho desktop · tablet · mobile và 5 bậc bo góc.</p></div>
+ <div class="tabs" role="tablist" data-tabs>
+  <button role="tab" aria-selected="true" data-p="l1">Spacing</button><button role="tab" aria-selected="false" data-p="l2">Containers</button><button role="tab" aria-selected="false" data-p="l3">Lưới</button><button role="tab" aria-selected="false" data-p="l4">Bo góc</button>
+ </div>
+ <div class="panel" id="l1"><div class="card" style="padding:24px"><div class="bars" id="bars"></div></div></div>
+ <div class="panel" id="l2" hidden><div class="card" style="padding:24px"><div class="bars" id="ctr"></div></div></div>
+ <div class="panel" id="l3" hidden><div id="grids"></div></div>
+ <div class="panel" id="l4" hidden><div class="radii" id="radii"></div></div>
+</section>
+
+<!-- EFFECTS -->
+<section class="view" data-view="hieu-ung" hidden>
+ <div class="head"><div><span class="mono kick">05 · Effects</span><h2>Texture &amp; hiệu ứng</h2></div><p>Texture chấm rất nhạt cho nền trang và khối màu lớn. Giao diện phẳng: không viền, không bóng; bóng đổ chỉ dành cho lớp nổi như menu và hộp thoại.</p></div>
+ <div class="tex"><div class="t1"><b>texture-dots</b><span class="muted">Chấm than chì 1px rất thưa, lưới 12px, trên giấy kem</span></div><div class="t2"><b>texture-dots-light</b><span class="muted">Chấm trắng 10% trên khối than chì</span></div></div>
+ <h3 class="sub">Bóng đổ (chỉ cho lớp nổi)</h3>
+ <div class="shadows" id="shadows"></div>
+ <h3 class="sub">Gradient (lớp phủ ảnh)</h3>
+ <div class="grads" id="grads"></div>
+</section>
+
+<!-- COMPONENTS -->
+<section class="view" data-view="components" hidden>
+ <div class="head"><div><span class="mono kick">06 · Components</span><h2>Components</h2></div><p>Button dạng pill kèm ô tròn chứa mũi tên, phẳng, không hiệu ứng 3D. Carousel cho danh sách dự án. Rê chuột và bấm thử để xem trạng thái thật.</p></div>
+ <div class="comp">
+  <aside class="side"><span class="mono g">Button</span><a href="#components" data-jump="b-all">Kiểu × trạng thái</a><a href="#components" data-jump="b-size">Kích thước</a><a href="#components" data-jump="b-chip">Vị trí chip</a><span class="mono g">Carousel</span><a href="#components" data-jump="b-car">Carousel</a></aside>
+  <div class="boxes" id="boxes"></div>
+ </div>
+</section>
+
+<!-- GUIDELINES -->
+<section class="view" data-view="guidelines" hidden>
+ <div class="head"><div><span class="mono kick">07 · Guidelines</span><h2>Nên &amp; không nên</h2></div><p>Một vài quy tắc dùng hệ thống, rút từ README của design system.</p></div>
+ <div class="dd" id="dd"></div>
+</section>
+</main>
+
+<footer><div class="wrap"><div><b>miintocology. design system</b><div class="muted">Nguồn: Figma “[Dung] Self-branding (Copy)” và 3 trang tham khảo.</div></div><nav id="fnav"></nav></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script type="application/json" id="tokens">{"name": "Miintocology", "version": 1, "meta": {"source": "figma", "file": "https://www.figma.com/design/gqePlTrGLJklMFstmUzsZy", "frames": ["https://www.figma.com/design/gqePlTrGLJklMFstmUzsZy?node-id=1-73465", "https://www.figma.com/design/gqePlTrGLJklMFstmUzsZy?node-id=1-73604", "https://www.figma.com/design/gqePlTrGLJklMFstmUzsZy?node-id=1-73837", "https://www.figma.com/design/gqePlTrGLJklMFstmUzsZy?node-id=1-73628", "https://www.figma.com/design/gqePlTrGLJklMFstmUzsZy?node-id=1-73641", "https://www.figma.com/design/gqePlTrGLJklMFstmUzsZy?node-id=1-73771", "https://www.figma.com/design/gqePlTrGLJklMFstmUzsZy?node-id=1-75437"], "components": {"Button": "17:1429"}, "synced": "2026-12-14"}, "color": {"themes": [{"id": "light", "name": "Light"}], "tokens": [{"name": "green-50", "value": "#f4fbef", "usage": "Green 50. Brand ramp. Soft tint for default controls and tags."}, {"name": "green-100", "value": "#e6f6da", "usage": "Outlined button fill."}, {"name": "green-200", "value": "#cdedb5", "usage": "Outlined button pressed."}, {"name": "green-300", "value": "#b0e38d", "usage": "Outlined button base (6px)."}, {"name": "green-400", "value": "#9edb76", "usage": "Filled button hover."}, {"name": "green-500", "value": "#8ed462", "usage": "Brand, grass green #8ED462. Primary buttons, brand blocks and big fills. Labels on it are charcoal ink (7.7:1)."}, {"name": "green-600", "value": "#6db843", "usage": "Filled button pressed."}, {"name": "green-700", "value": "#3f7a25", "usage": "Deep green #3F7A25: brand text and links on cream (4.6:1)."}, {"name": "green-800", "value": "#2e5b1b", "usage": "Text button hover label."}, {"name": "green-900", "value": "#1d3b11", "usage": "Green 900."}, {"name": "orange-50", "value": "#fff3ef", "usage": "Tangerine (accent) 50. Mint pop palette; replaces the Figma orange values, names kept so code keeps working."}, {"name": "orange-100", "value": "#ffe3da", "usage": "Accent tint for highlighted rows and notes."}, {"name": "orange-200", "value": "#ffc4b5", "usage": "Accent tint; pairs with orange-500 on the brand palette."}, {"name": "orange-300", "value": "#ffa08b", "usage": "Orange 300."}, {"name": "orange-400", "value": "#ff8268", "usage": "Accent on large blocks and illustration."}, {"name": "orange-500", "value": "#ff6b4a", "usage": "Accent, coral #FF6B4A. The 10%: current item, badge, one call to action per view. Ink on it 4.9:1."}, {"name": "orange-600", "value": "#e84f2e", "usage": "Accent hover; focus ring (3px, 3px offset)."}, {"name": "orange-700", "value": "#b83d22", "usage": "Accent text on cream."}, {"name": "orange-800", "value": "#8a2e1a", "usage": "Orange 800."}, {"name": "orange-900", "value": "#5c1f11", "usage": "Orange 900."}, {"name": "cyan-50", "value": "#eef7ff", "usage": "Sky (secondary) 50. Mint pop palette; replaces the Figma cyan values, names kept so code keeps working."}, {"name": "cyan-100", "value": "#dcefff", "usage": "Accent ramp."}, {"name": "cyan-200", "value": "#b9dfff", "usage": "Sky tint: supporting card backgrounds."}, {"name": "cyan-300", "value": "#82c6ff", "usage": "Sky #8FD8FF. Secondary fill for illustration and supporting cards; pair with ink text."}, {"name": "cyan-400", "value": "#2ba0ff", "usage": "Sky blue #2BA0FF. Flat secondary for cards and illustration; ink on it 5.0:1."}, {"name": "cyan-500", "value": "#1488e6", "usage": "Sky, saturated step. Illustration only."}, {"name": "cyan-600", "value": "#0f6cb8", "usage": "Accent ramp."}, {"name": "cyan-700", "value": "#0c548f", "usage": "Accent ramp."}, {"name": "cyan-800", "value": "#093c66", "usage": "Accent ramp."}, {"name": "cyan-900", "value": "#062742", "usage": "Cyan 900."}, {"name": "red-50", "value": "#ffebeb", "usage": "Red 50. Secondary ramp (Colors/Secondary/Red). Brand-palette colour for illustration and emphasis; 500 is the full-strength hue."}, {"name": "red-100", "value": "#ffd7d7", "usage": "Red 100."}, {"name": "red-200", "value": "#ffafaf", "usage": "Red 200."}, {"name": "red-300", "value": "#ff8787", "usage": "Red 300."}, {"name": "red-400", "value": "#ff5f5f", "usage": "Red 400."}, {"name": "red-500", "value": "#ff3737", "usage": "Red 500."}, {"name": "red-600", "value": "#cc2c2c", "usage": "Red 600."}, {"name": "red-700", "value": "#992121", "usage": "Red 700."}, {"name": "red-800", "value": "#661616", "usage": "Red 800."}, {"name": "red-900", "value": "#330b0b", "usage": "Red 900."}, {"name": "purple-50", "value": "#fbf5ff", "usage": "Lilac (secondary) 50. Mint pop palette; replaces the Figma purple values, names kept so code keeps working."}, {"name": "purple-100", "value": "#f6e9ff", "usage": "Lilac tint: supporting card backgrounds."}, {"name": "purple-200", "value": "#efd9ff", "usage": "Purple 200."}, {"name": "purple-300", "value": "#ebc1ff", "usage": "Lilac #EBC1FF. Flat secondary for cards and illustration."}, {"name": "purple-400", "value": "#d9a0f5", "usage": "Purple 400."}, {"name": "purple-500", "value": "#c47ce8", "usage": "Purple 500."}, {"name": "purple-600", "value": "#a55bcc", "usage": "Purple 600."}, {"name": "purple-700", "value": "#7f43a0", "usage": "Purple 700."}, {"name": "purple-800", "value": "#5b2f73", "usage": "Purple 800."}, {"name": "purple-900", "value": "#3a1e4a", "usage": "Purple 900."}, {"name": "yellow-50", "value": "#fefde6", "usage": "Butter (secondary) 50. Mint pop palette; replaces the Figma yellow values, names kept so code keeps working."}, {"name": "yellow-100", "value": "#fdfac2", "usage": "Butter tint: supporting card backgrounds."}, {"name": "yellow-200", "value": "#fbf387", "usage": "Yellow 200."}, {"name": "yellow-300", "value": "#f8ea45", "usage": "Butter #FFE38A. Secondary fill for illustration and supporting cards; pair with ink text."}, {"name": "yellow-400", "value": "#f5e211", "usage": "Sun yellow #F5E211. Flat secondary for cards and illustration."}, {"name": "yellow-500", "value": "#d6c40b", "usage": "Yellow 500."}, {"name": "yellow-600", "value": "#b09f08", "usage": "Yellow 600."}, {"name": "yellow-700", "value": "#857806", "usage": "Yellow 700."}, {"name": "yellow-800", "value": "#5a5104", "usage": "Yellow 800."}, {"name": "yellow-900", "value": "#3a3402", "usage": "Yellow 900."}, {"name": "slate-50", "value": "#f8fafc", "usage": "Slate 50. Tailwind v4 Slate ramp (Colors/Neutral/Slate). Cool neutral alternative to gray."}, {"name": "slate-100", "value": "#f1f5f9", "usage": "Slate 100."}, {"name": "slate-200", "value": "#e2e8f0", "usage": "Slate 200."}, {"name": "slate-300", "value": "#cbd5e1", "usage": "Slate 300."}, {"name": "slate-400", "value": "#94a3b8", "usage": "Slate 400."}, {"name": "slate-500", "value": "#64748b", "usage": "Slate 500."}, {"name": "slate-600", "value": "#475569", "usage": "Slate 600."}, {"name": "slate-700", "value": "#334155", "usage": "Slate 700."}, {"name": "slate-800", "value": "#1e293b", "usage": "Slate 800."}, {"name": "slate-900", "value": "#0f172a", "usage": "Slate 900."}, {"name": "slate-950", "value": "#020617", "usage": "Slate 950."}, {"name": "gray-50", "value": "#fafafa", "usage": "Subtle surface: header and footer panels of the doc frames (Neutral/50)."}, {"name": "gray-100", "value": "#f5f5f5", "usage": "Ghost button fill; disabled button fill."}, {"name": "gray-200", "value": "#e5e5e5", "usage": "Gray 200."}, {"name": "gray-300", "value": "#d4d4d4", "usage": "Ghost button base; dividers and hairlines (Neutral/300)."}, {"name": "gray-400", "value": "#a3a3a3", "usage": "Gray 400."}, {"name": "gray-500", "value": "#737373", "usage": "Gray 500."}, {"name": "gray-600", "value": "#525252", "usage": "Body copy and secondary text (Neutral/600)."}, {"name": "gray-700", "value": "#404040", "usage": "Strong secondary text, table labels (Neutral/700)."}, {"name": "gray-800", "value": "#262626", "usage": "Gray 800."}, {"name": "gray-900", "value": "#171717", "usage": "Ink: headings, primary text, button labels and button frames (Neutral/900)."}, {"name": "gray-950", "value": "#0a0a0a", "usage": "Gray 950."}, {"name": "paper-50", "value": "#f6f1e7", "usage": "Cream paper: the page background (part of the 40% neutral). Carries the dot-screen texture."}, {"name": "paper-100", "value": "#ede5d6", "usage": "Cream, one step darker: panels, default fills, hairlines on cream."}, {"name": "paper-200", "value": "#ddd2bf", "usage": "Cream, two steps darker: dividers and disabled bases."}, {"name": "charcoal", "value": "#2c2e2a", "usage": "Warm charcoal ink: headings, body text and button labels on every light and colour fill."}, {"name": "white", "value": "#ffffff", "usage": "Base/White. Page surface; label colour on filled and ghost buttons."}, {"name": "text-primary", "value": "#515a6e", "usage": "Text/Primary style from the Figma Buttons page."}, {"name": "text-caption", "value": "#808695", "usage": "Text/Caption style from Figma. Captions; 3.6:1 on white, not for body copy."}, {"name": "brand", "value": "{green-500}", "usage": "Semantic alias: the brand colour (green, about 50% of a layout)."}, {"name": "accent", "value": "{orange-500}", "usage": "Semantic alias: the accent colour (bright orange, 10% of a layout)."}, {"name": "ink", "value": "{charcoal}", "usage": "Semantic alias: primary text, warm charcoal."}, {"name": "ink-muted", "value": "{gray-600}", "usage": "Semantic alias: secondary text."}, {"name": "surface", "value": "{paper-50}", "usage": "Semantic alias: page background, cream paper."}, {"name": "surface-subtle", "value": "{paper-100}", "usage": "Semantic alias: panels and default fills."}, {"name": "border", "value": "{paper-200}", "usage": "Semantic alias: hairline dividers on cream."}]}, "type": {"fonts": [], "families": {"display": "\"Space Grotesk\", \"Manrope\", system-ui, sans-serif", "sans": "\"Manrope\", system-ui, -apple-system, \"Segoe UI\", sans-serif", "mono": "\"IBM Plex Mono\", ui-monospace, \"SFMono-Regular\", Menlo, monospace"}, "groups": [{"name": "Display", "family": "display", "styles": [{"name": "display-2xl", "fontSize": "72px", "lineHeight": "90px", "fontWeight": 700, "usage": "Hero headline. Set in Space Grotesk Bold, tight −4% tracking. Full Vietnamese support.", "sample": "miintocology.", "letterSpacing": "-0.04em"}, {"name": "display-xl", "fontSize": "60px", "lineHeight": "72px", "fontWeight": 700, "usage": "Page title (doc frame titles). Set in Space Grotesk Bold, tight −4% tracking. Full Vietnamese support.", "sample": "miintocology.", "letterSpacing": "-0.04em"}, {"name": "display-lg", "fontSize": "48px", "lineHeight": "60px", "fontWeight": 700, "usage": "Section hero. Set in Space Grotesk Bold, tight −4% tracking. Full Vietnamese support.", "sample": "miintocology.", "letterSpacing": "-0.04em"}, {"name": "display-md", "fontSize": "36px", "lineHeight": "44px", "fontWeight": 700, "usage": "Large section heading. Set in Space Grotesk Bold, tight −4% tracking. Full Vietnamese support.", "sample": "miintocology.", "letterSpacing": "-0.04em"}, {"name": "display-sm", "fontSize": "30px", "lineHeight": "38px", "fontWeight": 700, "usage": "Section heading. Set in Space Grotesk Bold, tight −4% tracking. Full Vietnamese support.", "sample": "miintocology.", "letterSpacing": "-0.04em"}, {"name": "display-xs", "fontSize": "24px", "lineHeight": "32px", "fontWeight": 700, "usage": "Card / sub-section heading. Set in Space Grotesk Bold, tight −4% tracking. Full Vietnamese support.", "sample": "miintocology.", "letterSpacing": "-0.04em"}]}, {"name": "Text", "family": "sans", "styles": [{"name": "text-xl", "fontSize": "20px", "lineHeight": "30px", "fontWeight": 400, "usage": "Lead paragraph. Comes in Regular 400, Medium 500, Semibold 600, Bold 700."}, {"name": "text-lg", "fontSize": "18px", "lineHeight": "28px", "fontWeight": 400, "usage": "Large body, intro copy. Comes in Regular 400, Medium 500, Semibold 600, Bold 700."}, {"name": "text-md", "fontSize": "16px", "lineHeight": "24px", "fontWeight": 400, "usage": "Default body. Comes in Regular 400, Medium 500, Semibold 600, Bold 700."}, {"name": "text-sm", "fontSize": "14px", "lineHeight": "20px", "fontWeight": 400, "usage": "Secondary body, button labels (Button uses 14px / 1.5, weight 500). Comes in Regular 400, Medium 500, Semibold 600, Bold 700."}, {"name": "text-xs", "fontSize": "12px", "lineHeight": "18px", "fontWeight": 400, "usage": "Captions, metadata. Comes in Regular 400, Medium 500, Semibold 600, Bold 700."}]}, {"name": "Label", "family": "mono", "styles": [{"name": "label-md", "fontSize": "13px", "lineHeight": "18px", "fontWeight": 500, "letterSpacing": "0.06em", "usage": "Uppercase micro-labels: section kickers, metadata, dates, chapter tags. IBM Plex Mono 500."}, {"name": "label-sm", "fontSize": "11px", "lineHeight": "16px", "fontWeight": 500, "letterSpacing": "0.08em", "usage": "Uppercase captions on cards and badges. Never for sentences."}]}]}, "spacing": {"tokens": [{"name": "space-1", "value": "4px", "usage": "0.25rem."}, {"name": "space-2", "value": "8px", "usage": "0.5rem."}, {"name": "space-3", "value": "12px", "usage": "0.75rem."}, {"name": "space-4", "value": "16px", "usage": "1rem. Grid gutter and container padding on mobile."}, {"name": "space-5", "value": "20px", "usage": "1.25rem."}, {"name": "space-6", "value": "24px", "usage": "1.5rem."}, {"name": "space-8", "value": "32px", "usage": "2rem. Grid gutter and container padding on desktop and tablet."}, {"name": "space-10", "value": "40px", "usage": "2.5rem."}, {"name": "space-12", "value": "48px", "usage": "3rem."}, {"name": "space-16", "value": "64px", "usage": "4rem."}, {"name": "space-20", "value": "80px", "usage": "5rem. Desktop page margin (1440 frame → 1280 container); doc-frame section padding."}, {"name": "space-24", "value": "96px", "usage": "6rem."}, {"name": "space-32", "value": "128px", "usage": "8rem."}, {"name": "space-40", "value": "160px", "usage": "10rem."}, {"name": "space-48", "value": "192px", "usage": "12rem."}, {"name": "space-56", "value": "224px", "usage": "14rem."}, {"name": "space-64", "value": "256px", "usage": "16rem."}, {"name": "container-sm", "value": "640px", "usage": "Container max-width, 40rem. Narrow content, forms."}, {"name": "container-md", "value": "768px", "usage": "Container max-width, 48rem. Tablet width; reading column."}, {"name": "container-lg", "value": "1024px", "usage": "Container max-width, 64rem. Small desktop."}, {"name": "container-xl", "value": "1280px", "usage": "Container max-width, 80rem. Default desktop container."}]}, "radius": {"tokens": [{"name": "radius-sm", "value": "6px", "usage": "Inputs, small chips."}, {"name": "radius-md", "value": "12px", "usage": "Thumbnails, small cards."}, {"name": "radius-lg", "value": "24px", "usage": "Cards and panels."}, {"name": "radius-xl", "value": "40px", "usage": "Big feature cards and stacked service cards."}, {"name": "radius-pill", "value": "999px", "usage": "Buttons, nav bar, tags, dots."}]}, "shadow": {"tokens": [{"name": "shadow-xs", "value": "0 1px 2px 0 #0000000d", "usage": "Subtle lift for inputs and small controls."}, {"name": "shadow-sm", "value": "0 1px 3px 0 #00000000, 0 1px 2px 0 #0000000f", "usage": "Cards at rest. (Second layer is transparent in the Figma style.)"}, {"name": "shadow-md", "value": "0 4px 8px -2px #0000001a, 0 2px 4px -2px #0000000f", "usage": "Dropdowns, raised cards."}, {"name": "shadow-lg", "value": "0 12px 16px -4px #00000014, 0 4px 6px -2px #00000008", "usage": "Popovers."}, {"name": "shadow-xl", "value": "0 20px 24px -4px #00000014, 0 8px 8px -4px #00000008", "usage": "Modals."}, {"name": "shadow-2xl", "value": "0 24px 48px -12px #0000002e", "usage": "Large overlays."}, {"name": "shadow-3xl", "value": "0 32px 64px -12px #00000024", "usage": "Hero imagery, floating panels."}]}, "gradient": {"note": "Neutral gradients from the Gradients frame. The frame's Brand gradients still carry the template's purple values, so they are not imported.", "tokens": [{"name": "gradient-neutral-600-500-90", "value": "linear-gradient(90deg, #525252 0%, #737373 100%)", "usage": "Neutral 600 → 500, 90deg."}, {"name": "gradient-neutral-700-600-45", "value": "linear-gradient(45deg, #404040 0%, #525252 100%)", "usage": "Neutral 700 → 600, 45deg."}, {"name": "gradient-neutral-800-600-45", "value": "linear-gradient(45deg, #262626 0%, #525252 100%)", "usage": "Neutral 800 → 600, 45deg."}, {"name": "gradient-neutral-800-600-90", "value": "linear-gradient(90deg, #262626 0%, #525252 100%)", "usage": "Neutral 800 → 600, 90deg."}, {"name": "gradient-neutral-800-700-26", "value": "linear-gradient(26.5deg, #262626 0%, #404040 100%)", "usage": "Neutral 800 → 700, 26.5deg."}, {"name": "gradient-neutral-900-600-45", "value": "linear-gradient(45deg, #171717 0%, #525252 100%)", "usage": "Neutral 900 → 600, 45deg."}]}, "layout": {"note": "Grid layouts frame: columns, gutters and container padding per breakpoint.", "tokens": [{"name": "grid-desktop-columns", "value": "12", "usage": "Desktop (1440 frame): 12 columns of 72px in a 1280px container."}, {"name": "grid-desktop-gutter", "value": "32px", "usage": "Desktop gutter; also the container's inner padding (content 1216px)."}, {"name": "grid-tablet-columns", "value": "6", "usage": "Tablet (768): 6 columns, 32px gutters and padding (content 704px)."}, {"name": "grid-tablet-gutter", "value": "32px", "usage": "Tablet gutter and padding."}, {"name": "grid-mobile-columns", "value": "4", "usage": "Mobile (375): 4 columns, 16px gutters and padding (content 343px)."}, {"name": "grid-mobile-gutter", "value": "16px", "usage": "Mobile gutter and padding."}]}, "texture": {"note": "A quiet dot-screen texture, borrowed from the reference report page and toned down: barely there on cream, never on small cards or text panels.", "tokens": [{"name": "texture-dots", "value": "radial-gradient(rgba(44,46,42,.04) 0.5px, transparent 0.8px)", "usage": "Page background and large colour blocks only. Pair with texture-dots-size."}, {"name": "texture-dots-size", "value": "12px 12px", "usage": "Pitch of the dot texture: sparse, 12px."}, {"name": "texture-dots-light", "value": "radial-gradient(rgba(255,255,255,.08) 0.5px, transparent 0.8px)", "usage": "Same texture on charcoal blocks."}]}}</script>
+<script>
+{
+const T=JSON.parse(document.getElementById('tokens').textContent);
+const C=Object.fromEntries(T.color.tokens.map(t=>[t.name,t]));
+const res=v=>{while(v&&v[0]==='{')v=C[v.slice(1,-1)].value;return v};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const lum=h=>{h=h.replace('#','');const c=[0,2,4].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const ratio=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const best=h=>{const w=ratio(h,'#ffffff'),k=ratio(h,'#2c2e2a');return w>=k?['Aa trắng',w]:['Aa than chì',k]};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ARR='<svg class="dds-btn__icon" aria-hidden="true"><use href="#arr"/></svg>';
+
+/* Button markup, same classes as the design system bundle */
+const btn=(v,o={})=>{const sz=o.s||'small',icon=o.icon||'right',chip=!o.load&&icon!=='none'&&v!=='text';
+ const cls=['dds-btn','dds-btn--'+v,'dds-btn--'+sz,'dds-btn--r'+(o.r||'pill')];if(chip)cls.push('dds-btn--chip-'+icon);if(o.st)cls.push('is-'+o.st);
+ const c=`<span class="dds-btn__chip">${ARR}</span>`;const inner=o.load?'<span class="dds-btn__loader" aria-hidden="true"></span>':`<span class="dds-btn__inner">${chip&&icon==='left'?c:''}<span class="dds-btn__label">${esc(o.label||'Button')}</span>${chip&&icon==='right'?c:''}${v==='text'&&icon!=='none'?ARR:''}</span>`;
+ const tag=o.href?'a':'button';const attr=o.href?` href="${o.href}" style="text-decoration:${v==='text'?'underline':'none'}"`:` type="button"${o.dis?' disabled':''}${o.load?' aria-busy="true" aria-label="Đang tải"':''}`;
+ return `<${tag} class="${cls.join(' ')}"${attr}>${inner}</${tag}>`};
+
+const views=[['tong-quan','Tổng quan'],['logo','Logo'],['mau-sac','Màu sắc'],['chu','Chữ'],['layout','Layout'],['hieu-ung','Hiệu ứng'],['components','Components'],['guidelines','Guidelines']];
+$('links').innerHTML=views.map(v=>`<a href="#${v[0]}">${v[1]}</a>`).join('');
+$('fnav').innerHTML=views.slice(1).map(v=>`<a href="#${v[0]}">${v[1]}</a>`).join('');
+$('heroActs').innerHTML=btn('filled',{s:'large',label:'Xem màu sắc',href:'#mau-sac'})+btn('outlined',{s:'large',label:'Components',href:'#components'});
+
+/* stats + chapters */
+const nTy=T.type.groups.reduce((a,g)=>a+g.styles.length,0);
+$('stats').innerHTML=[[T.color.tokens.length,'Color tokens'],[nTy,'Type styles'],[3,'Font families'],[T.radius.tokens.length,'Radius steps']].map(s=>`<div><b>${s[0]}</b><span class="mono muted">${s[1]}</span></div>`).join('');
+const CH=[['logo','01','Logo','Logo chữ, ba màu mực, khoảng trống an toàn.'],['mau-sac','02','Màu sắc','Xanh cỏ, giấy kem, than chì, coral và màu phụ.'],['chu','03','Chữ','Space Grotesk, Manrope, IBM Plex Mono.'],['layout','04','Layout','Spacing 4px, container, lưới cột, bo góc.'],['hieu-ung','05','Hiệu ứng','Texture chấm nhẹ, bóng đổ, gradient.'],['components','06','Components','Button pill kèm chip, carousel.'],['guidelines','07','Guidelines','Nên và không nên khi dùng hệ thống.']];
+$('chapters').innerHTML=CH.map(c=>`<a class="card chap" href="#${c[0]}"><div class="row"><span class="mono muted">${c[1]}</span><span class="go">${ARR}</span></div><div><h3>${c[2]}</h3><p>${c[3]}</p></div></a>`).join('');
+
+/* colour */
+const sw=t=>{const h=res(t.value),b=best(h);return `<button class="sw" data-hex="${h}" title="Chép ${h}"><span class="c" style="background:${h}"><span>${b[0]} ${b[1].toFixed(1)}:1</span></span><span class="i"><b>${esc(t.name)}</b><code>${h.toUpperCase()}${t.value[0]==='{'?' · '+esc(t.value):''}</code><p>${esc(t.usage||'')}</p></span></button>`};
+const ramp=(k,title,sub)=>`<div class="ramp-h"><h4>${title}</h4><span class="mono muted">${sub}</span></div><div class="sw-grid">${T.color.tokens.filter(t=>t.name.startsWith(k+'-')).map(sw).join('')}</div>`;
+$('c1').innerHTML=ramp('green','Grass green','Brand · 50%');
+$('c2').innerHTML=ramp('orange','Coral','Accent · 10%');
+$('c3').innerHTML=ramp('purple','Lilac','Secondary')+ramp('cyan','Sky','Secondary')+ramp('yellow','Sun','Secondary')+ramp('red','Red','Chỉ cho lỗi');
+$('c4').innerHTML=ramp('paper','Cream paper','Neutral · 40%')+`<div class="ramp-h"><h4>Charcoal</h4><span class="mono muted">Chữ</span></div><div class="sw-grid">${sw(C.charcoal)}</div>`+ramp('gray','Gray','Neutral phụ')+ramp('slate','Slate','Neutral lạnh');
+$('c5').innerHTML=`<div class="sw-grid" style="margin-top:8px">${['brand','accent','ink','ink-muted','surface','surface-subtle','border','white'].filter(n=>C[n]).map(n=>sw(C[n])).join('')}</div>`;
+
+/* type scale */
+$('scale').innerHTML=T.type.groups.map(g=>g.styles.map(s=>{const fam=g.family==='display'?'var(--font-display)':g.family==='mono'?'var(--font-mono)':'var(--font-sans)';const up=g.family==='mono'?';text-transform:uppercase':'';const sample=g.name==='Display'?'Hệ sinh thái dọc mùng':g.name==='Label'?'Section · 2026':'Một màu xanh cỏ trên nền giấy kem.';return `<div class="trow"><span class="mono muted">${esc(s.name)}</span><div style="font-family:${fam};font-size:min(${s.fontSize},calc((100vw - 40px)/12));line-height:${s.lineHeight};font-weight:${s.fontWeight};letter-spacing:${s.letterSpacing||0}${up};overflow-wrap:anywhere">${sample}</div><span class="v">${parseInt(s.fontSize)} / ${parseInt(s.lineHeight)} · ${esc((s.usage||'').split('.')[0])}</span></div>`}).join('')).join('');
+
+/* layout */
+const sp=T.spacing.tokens.filter(t=>t.name.startsWith('space-')),ct=T.spacing.tokens.filter(t=>t.name.startsWith('container-'));
+$('bars').innerHTML=sp.map(t=>`<div class="bar"><b>${t.name}</b><code>${t.value}</code><i style="width:${parseInt(t.value)}px;max-width:100%"></i></div>`).join('');
+$('ctr').innerHTML=ct.map(t=>`<div class="bar"><b>${t.name}</b><code>${t.value}</code><i style="width:${parseInt(t.value)/1280*100}%;background:var(--cyan-400)"></i></div>`).join('');
+$('grids').innerHTML=[['Desktop · 1440','12 cột 72px, gutter 32, container 1280',12,32,1280],['Tablet · 768','6 cột, gutter & padding 32',6,32,768],['Mobile · 375','4 cột, gutter & padding 16',4,16,375]].map(g=>`<div class="gdemo"><h4>${g[0]}</h4><p class="muted" style="font-size:14px">${g[1]}</p><div class="gframe"><div class="gcols" style="max-width:${g[4]}px;grid-template-columns:repeat(${g[2]},1fr);gap:${g[3]/g[4]*100}%;padding:0 ${g[3]/g[4]*100}%">${'<i></i>'.repeat(g[2])}</div></div></div>`).join('');
+$('radii').innerHTML=T.radius.tokens.map(t=>`<div><i style="border-radius:${t.value}"></i><b>${t.name}</b> · ${t.value}<br><span class="muted" style="font-size:13px">${esc(t.usage)}</span></div>`).join('');
+
+/* effects */
+$('shadows').innerHTML=T.shadow.tokens.map(t=>`<div style="box-shadow:${t.value}">${t.name}<small>${esc(t.usage)}</small></div>`).join('');
+$('grads').innerHTML=T.gradient.tokens.map(t=>`<div><i style="background:${t.value}"></i><p><b>${t.name}</b>${esc(t.usage)}</p></div>`).join('');
+
+/* components */
+const VS=[['filled','Filled'],['outlined','Outlined'],['ghost','Ghost'],['text','Text']];
+const ST=[['','Default'],['hover','Hover'],['pressed','Pressed'],['dis','Disabled'],['load','Loading']];
+const matrix=`<div class="matrix"><table><thead><tr><th></th>${ST.map(s=>`<th class="mono">${s[1]}</th>`).join('')}</tr></thead><tbody>${VS.map(v=>`<tr><td class="mono">${v[1]}</td>${ST.map(s=>`<td>${btn(v[0],{st:s[0]==='hover'||s[0]==='pressed'?s[0]:'',dis:s[0]==='dis',load:s[0]==='load'})}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const box=(id,t,d,demo,spec)=>`<article class="box" id="${id}"><header><h3>${t}</h3><p>${d}</p></header><div class="demo">${demo}</div><p class="spec">${spec}</p></article>`;
+const slides=[['green-500','UI/UX'],['purple-300','Illustration'],['cyan-400','Research'],['yellow-400','Branding'],['orange-500','Logo']];
+const car=`<div class="car" data-car><div class="car-top"><b>Featured work</b><div class="arrows"><button type="button" data-a="-1" aria-label="Trước">${ARR}</button><button type="button" data-a="1" aria-label="Sau">${ARR}</button></div></div><div class="track" tabindex="0" aria-label="Carousel mẫu">${slides.map(s=>`<div class="slide"><div class="art" style="background-color:var(--${s[0]})"><span class="mono">${s[1]}</span></div><p>Tên dự án mẫu</p></div>`).join('')}</div><div class="dots"></div></div>`;
+$('boxes').innerHTML=[
+ box('b-all','Button · kiểu × trạng thái','4 kiểu × 5 trạng thái, cỡ Small.',matrix,'Pill phẳng kèm ô tròn chứa mũi tên. Nhãn Manrope Bold màu than chì trên mọi nền. Hover: nền sáng lên một bậc, mũi tên trượt sang phải 3px. Pressed: nền đậm hơn một bậc. Không viền, không bóng, không hiệu ứng 3D.'),
+ box('b-size','Kích thước','Large 56 · Medium 48 · Small 40 · Tiny 32.',['large','medium','small','tiny'].map((s,i)=>btn('filled',{s,label:['Large','Medium','Small','Tiny'][i]})).join(''),'Chip 40 · 34 · 28 · 22 px. Có chip thì pill ôm sát chip (8 · 7 · 6 · 5 px), phía chữ 26 · 22 · 18 · 12 px.'),
+ box('b-chip','Vị trí chip','Chip phải (mặc định), chip trái hoặc không chip.',btn('filled',{s:'medium',label:'Chip phải'})+btn('outlined',{s:'medium',icon:'left',label:'Chip trái'})+btn('ghost',{s:'medium',icon:'none',label:'Không chip'})+btn('text',{s:'medium',label:'Text link'}),'Filled: xanh cỏ, chip than chì. Outlined (giữ tên Figma): pill trắng, chip xanh cỏ. Ghost: pill kem. Text: gạch chân xanh cỏ.'),
+ box('b-car','Carousel','Cuộn ngang có snap, nút tròn và dot. Dùng phím mũi tên khi đang focus.',car,'Slide bo radius-lg trên nền trắng, nút tròn 44px, dot đang chọn dài ra và đổi sang than chì. Nội dung slide là mẫu.')
+].join('');
+
+/* guidelines */
+const dd=[
+ ['do','Một nút Filled cho hành động chính',btn('filled',{label:'Liên hệ'})+btn('outlined',{label:'Xem dự án'}),'Ghép Filled với Outlined hoặc Text.'],
+ ['dont','Hai nút Filled cạnh nhau',btn('filled',{label:'Liên hệ'})+btn('filled',{label:'Xem dự án'}),'Hai hành động chính khiến người xem không biết bấm vào đâu.'],
+ ['do','Texture chỉ trên nền và khối màu lớn','<div style="flex:1;height:80px;border-radius:12px;background-color:var(--green-500);background-image:var(--texture-dots);background-size:var(--texture-dots-size)"></div>','Card nhỏ và khối chữ giữ nền phẳng để chữ sắc nét.'],
+ ['dont','Texture đậm hoặc dày','<div style="flex:1;height:80px;border-radius:12px;background-color:var(--paper-50);background-image:radial-gradient(rgba(44,46,42,.35) 1.2px,transparent 1.6px);background-size:4px 4px"></div>','Texture đậm làm trang rối và giảm độ đọc.'],
+ ['do','Chữ than chì trên mọi nền màu','<span style="padding:10px 16px;border-radius:99px;background:var(--orange-500);font-weight:700">Than chì trên coral 4.9:1</span>','Chữ trắng chỉ dùng trên khối than chì.'],
+ ['dont','Chữ trắng trên xanh cỏ','<span style="padding:10px 16px;border-radius:99px;background:var(--green-500);color:#fff;font-weight:700">Trắng trên xanh 1.6:1</span>','Không đủ tương phản.'],
+ ['do','Một bo góc cho một cụm UI',btn('outlined',{label:'Pill'})+btn('filled',{label:'Pill'}),'Các nút đứng cạnh nhau cùng một hình dạng.'],
+ ['dont','Trộn pill và góc vuông',btn('outlined',{r:'8',label:'Bo 12'})+btn('filled',{label:'Pill'}),'Hai hình dạng trong một cụm trông như lỗi.']];
+$('dd').innerHTML=dd.map(d=>`<div class="${d[0]}"><div class="ex">${d[2]}</div><div class="t"><span class="tag mono">${d[0]==='do'?'Nên':'Không nên'}</span><b>${d[1]}</b>${d[3]}</div></div>`).join('');
+
+/* tabs */
+document.querySelectorAll('[data-tabs]').forEach(list=>{const bs=[...list.querySelectorAll('[role=tab]')];bs.forEach((b,i)=>{b.addEventListener('click',()=>bs.forEach(x=>{x.setAttribute('aria-selected',x===b);$(x.dataset.p).hidden=x!==b}));b.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=bs[(i+d+bs.length)%bs.length];n.focus();n.click()}})})});
+
+/* carousel */
+document.querySelectorAll('[data-car]').forEach(r=>{const tr=r.querySelector('.track'),items=[...tr.children],dots=r.querySelector('.dots'),[pv,nx]=r.querySelectorAll('.arrows button');
+ dots.innerHTML=items.map((_,i)=>`<button type="button" aria-label="Tới slide ${i+1}"></button>`).join('');const ds=[...dots.children];
+ const step=()=>items[1].offsetLeft-items[0].offsetLeft,cur=()=>Math.round(tr.scrollLeft/step());
+ const go=i=>{i=Math.max(0,Math.min(items.length-1,i));tr.scrollTo({left:items[i].offsetLeft-items[0].offsetLeft,behavior:reduce?'auto':'smooth'})};
+ const upd=()=>{const c=cur();ds.forEach((d,i)=>d.setAttribute('aria-current',i===c));pv.disabled=tr.scrollLeft<=2;nx.disabled=tr.scrollLeft>=tr.scrollWidth-tr.clientWidth-2};
+ pv.onclick=()=>go(cur()-1);nx.onclick=()=>go(cur()+1);ds.forEach((d,i)=>d.onclick=()=>go(i));
+ tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}});
+ let t;tr.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(upd,60)});const ro=new ResizeObserver(upd);ro.observe(tr);upd()});
+
+/* routing */
+const show=()=>{let h=location.hash.slice(1);if(!views.some(v=>v[0]===h))h='tong-quan';document.querySelectorAll('[data-view]').forEach(v=>v.hidden=v.dataset.view!==h);document.querySelectorAll('#links a').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});window.scrollTo(0,0)};
+addEventListener('hashchange',show);show();
+document.querySelectorAll('[data-jump]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();$(a.dataset.jump).scrollIntoView({behavior:reduce?'auto':'smooth'})}));
+
+/* copy hex */
+const toast=$('toast');let tt;const say=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1600)};
+document.addEventListener('click',e=>{const s=e.target.closest('.sw');if(s)navigator.clipboard.writeText(s.dataset.hex.toUpperCase()).then(()=>say('Đã chép '+s.dataset.hex.toUpperCase()),()=>say('Trình duyệt chặn chép'))});
+}
+</script>
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+if(!reduce)document.documentElement.classList.add('mo');
+/* split hero title into rising words */
+document.querySelectorAll('.hero h1').forEach(h=>{let i=0;const out=[];h.childNodes.forEach(n=>{if(n.nodeType===3){n.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t))out.push(document.createTextNode(' '));else{const w=document.createElement('span');w.className='w';w.innerHTML=`<span style="--i:${i++}"></span>`;w.firstChild.textContent=t;out.push(w)}})}else if(n.nodeName==='BR'){out.push(n.cloneNode())}else{const w=document.createElement('span');w.className='w';const s=document.createElement('span');s.style.setProperty('--i',i++);s.appendChild(n.cloneNode(true));w.appendChild(s);out.push(w)}});h.replaceChildren(...out)});
+/* scroll reveal */
+const RV='.sh,.head,.about .big,.row,.skill,.cos,.contact,.ctl,.stats>div,.chap,.ltile,.clear,.ratio,.sw,.face,.trow,.box,.dd>div,.tex>div,.grads>div,.radii>div,.gdemo,.side,footer .big,.sub,.tabs';
+const io=reduce?null:new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+const arm=root=>{if(reduce)return;root.querySelectorAll(RV).forEach(el=>{if(el.classList.contains('rv'))return;const sib=[...el.parentElement.children].filter(x=>x.matches(RV));el.style.setProperty('--d',(Math.max(0,sib.indexOf(el))%6)*70+'ms');el.classList.add('rv');const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0&&el.offsetParent)requestAnimationFrame(()=>el.classList.add('in'));else io.observe(el)})};
+arm(document);setTimeout(()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('in')}),1200);
+/* re-arm when views or panels change (styleguide tabs, routing) */
+new MutationObserver(()=>arm(document)).observe(document.querySelector('main'),{childList:true,subtree:true});
+addEventListener('hashchange',()=>setTimeout(()=>document.querySelectorAll('[data-view]:not([hidden]) .rv').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('in')}),30));
+document.addEventListener('click',e=>{if(e.target.closest('[role=tab]'))setTimeout(()=>document.querySelectorAll('.panel:not([hidden]) .rv').forEach(el=>el.classList.add('in')),20)});
+/* stagger cards when the project track re-renders */
+const tr=document.getElementById('track');if(tr){const k=()=>[...tr.children].forEach((c,i)=>c.style.setProperty('--k',i));k();new MutationObserver(k).observe(tr,{childList:true})}
+/* marquee */
+document.querySelectorAll('.cos ul').forEach(u=>{if(reduce)return;const items=u.innerHTML;u.classList.add('mq');u.innerHTML=`<div class="mq-in">${items}</div><div class="mq-in" aria-hidden="true">${items}</div>`;u.setAttribute('aria-label',[...u.querySelectorAll('.mq-in:first-child li')].map(l=>l.textContent).join(', '))});
+/* count up numbers */
+document.querySelectorAll('.stats b').forEach(b=>{const n=+b.textContent;if(reduce||!n)return;b.textContent='0';const t0=performance.now()+300;const f=t=>{const p=Math.min(1,Math.max(0,(t-t0)/1100));b.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+/* scroll progress */
+let raf;addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const m=document.documentElement.scrollHeight-innerHeight;document.querySelector('.nav .bar')?.style.setProperty('--sp',m>0?scrollY/m:0)})},{passive:true});
+if(!reduce&&fine){
+ /* hero tiles follow the pointer */
+ document.querySelectorAll('.stack').forEach(st=>{const hero=st.closest('.hero')||st;const ts=[...st.querySelectorAll('.tile')];hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;ts.forEach((t,i)=>{const d=(i+1)*14;t.style.setProperty('--px',(x*d).toFixed(1)+'px');t.style.setProperty('--py',(y*d).toFixed(1)+'px')})});hero.addEventListener('pointerleave',()=>ts.forEach(t=>{t.style.setProperty('--px','0px');t.style.setProperty('--py','0px')}))});
+ /* card tilt */
+ const TL='.skill,.proj,.chap,.ltile,.contact .side a';
+ document.addEventListener('pointermove',e=>{const c=e.target.closest(TL);document.querySelectorAll('.tilt.on').forEach(x=>{if(x!==c){x.classList.remove('on');x.style.transform=''}});if(!c)return;c.classList.add('tilt','on');const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateX(${(-y*6).toFixed(2)}deg) rotateY(${(x*8).toFixed(2)}deg) translateY(-4px)`});
+ /* magnetic large buttons */
+ document.querySelectorAll('.dds-btn--large').forEach(b=>{b.classList.add('mag');b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${((e.clientX-r.left-r.width/2)*.22).toFixed(1)}px,${((e.clientY-r.top-r.height/2)*.3).toFixed(1)}px)`});b.addEventListener('pointerleave',()=>{b.style.transform=''})});
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!-- @dsCard height=288 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@700&display=swap">
+<style>
+  .cv{position:relative;width:960px;height:288px;background-color:var(--paper-50);background-image:var(--texture-dots);background-size:var(--texture-dots-size);overflow:hidden;font-family:var(--font-sans)}
+  .cv svg{position:absolute;left:0;top:0;display:block}
+  .g5{fill:var(--green-500)}.g2{fill:var(--cyan-400)}.c4{fill:var(--orange-500)}.y5{fill:var(--purple-300)}.ink{fill:var(--charcoal)}
+  .pill{rx:16px}
+  .cv h1{position:absolute;left:32px;top:148px;margin:0;font-size:64px;line-height:.95;font-weight:700;letter-spacing:-.04em;font-family:var(--font-display);color:var(--ink);max-width:900px}
+  .cv p{position:absolute;left:32px;top:220px;margin:0;font-size:14px;line-height:20px;color:var(--ink-muted);max-width:440px}
+</style>
+<div class="cv">
+  <!-- blocks: green-500 slab 320, orange-500 160, purple-300 96, charcoal 224, cyan-400 160 (multiples of space-8/space-24), all 108 tall
+       arrangement: top-band skeleton (name too wide for the 440 zone) — a strip of unequal bands, like the brand palette board read across
+       pattern: pills, "soft, friendly, large radii" — the wordmark is drawn from rounded strokes and the Button set goes up to a 32px pill
+       steps: pill 64x32 (space-16 x space-8), pitch 80 (space-20), rows at space-4 and space-16; rx radius-lg = half of 32 -->
+  <svg width="960" height="108" viewBox="0 0 960 108" aria-hidden="true">
+    <rect class="g5" x="0" y="0" width="320" height="108"/>
+    <rect class="c4" x="320" y="0" width="160" height="108"/>
+    <rect class="y5" x="480" y="0" width="96" height="108"/>
+    <rect class="ink" x="576" y="0" width="224" height="108"/>
+    <rect class="g2" x="800" y="0" width="160" height="108"/>
+    <rect class="g2 pill" x="16" y="16" width="64" height="32"/>
+    <rect class="g2 pill" x="96" y="16" width="64" height="32"/>
+    <rect class="g2 pill" x="176" y="16" width="64" height="32"/>
+    <rect class="g2 pill" x="56" y="64" width="64" height="32"/>
+    <rect class="g2 pill" x="136" y="64" width="64" height="32"/>
+    <rect class="g2 pill" x="216" y="64" width="64" height="32"/>
+    <rect class="c4 pill" x="592" y="16" width="64" height="32"/>
+    <rect class="c4 pill" x="672" y="16" width="64" height="32"/>
+    <rect class="y5 pill" x="632" y="64" width="64" height="32"/>
+    <rect class="g5 pill" x="712" y="64" width="64" height="32"/>
+    <rect class="g5 pill" x="848" y="38" width="64" height="32"/>
+  </svg>
+  <h1>Miintocology</h1>
+  <p>A grass-green personal brand on cream paper: dot-screen texture, Space Grotesk headlines, flat friendly colour.</p>
+</div>
