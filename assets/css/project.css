@@ -364,3 +364,10 @@
 .cs-side .visit{align-self:flex-start;background:var(--orange-500);color:#fff} /* coral with a white label (user's choice; 2.7:1) */
 .cs-side .visit:hover{background:var(--green-500);color:var(--charcoal)} /* hover turns brand green, charcoal label */
 .cs-side .visit:active{background:var(--green-600)}
+
+/* ===== PSO 7 Habits theme (PSO purple): only the mockups change colour; cover on PSO purple, the tone of the site's Đăng ký button (deep purple #260841 was too dark) ===== */
+.cs.t-pso{--p-navy:#260841;--p-peri:#7473c0;--p-50:#f7f6ff;--p-100:#edeaff;--p-200:#dfdded;--p-slate:#666;--p-ink:#260841}
+.cs.t-pso .shot.duo{--bg:#4e2a84!important}
+.cs.t-pso .duo .desk,.cs.t-pso .phone{box-shadow:0 40px 80px rgba(20,4,40,.4),0 6px 14px rgba(20,4,40,.22)}
+.t-pso .bg-tile .browser{box-shadow:0 18px 40px rgba(38,8,65,.14),0 0 0 1px rgba(38,8,65,.06)}
+@media(max-width:600px){.t-pso .bento-g .browser{box-shadow:0 18px 40px rgba(38,8,65,.18),0 0 0 1px rgba(38,8,65,.06)}}

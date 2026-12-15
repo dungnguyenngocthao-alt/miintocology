@@ -149,7 +149,7 @@ const CO=['Van Lang Group','UEH.ISB','Buzzmetrics','Ipsos','OnPoint'];
 /* names are plain text (hover colour only, no link) */
 const tkI=t=>CO.map(c=>`<b role="listitem"><span>${c}</span></b><i class="tk-sh" aria-hidden="true"></i>`).join('');
 $('tk').innerHTML=`<div class="tk-in" role="list" aria-label="Worked with">${tkI(0)}${tkI(1)}</div><div class="tk-in" aria-hidden="true">${tkI(1)}${tkI(1)}</div>`;
-$('nums').innerHTML=[['3','Years in UI/UX design'],['3','Roles'],['1.5','Years in market research'],['10','Projects']].map(n=>`<div><b data-n="${n[0]}">${n[0]}</b><span class="mono muted">${n[1]}</span></div>`).join('');
+$('nums').innerHTML=[['3','Years in UI/UX design'],['3','Roles'],['1.5','Years in market research'],['9','Projects']].map(n=>`<div><b data-n="${n[0]}">${n[0]}</b><span class="mono muted">${n[1]}</span></div>`).join('');
 
 /* experience (copy from the Figma portfolio) */
 const XP=[
@@ -174,11 +174,11 @@ $('tkit').addEventListener('pointerdown',e=>{const t=e.target.closest('.tool');i
  t.addEventListener('pointermove',mv);t.addEventListener('pointerup',up);t.addEventListener('pointercancel',up)});
 
 /* projects (names from the Figma portfolio index) */
-const PR=[['TCP Portal','UI/UX'],['ASIA COOP','UI/UX'],['PSO 7 Habits','UI/UX'],['ISI Website','UI/UX'],['VLU Websites','UI/UX'],['VLGo','UI/UX'],['UTSync','UI/UX'],['PBMS','UI/UX'],['Con Cà Con Kê','Illustration'],['Marketing Leadership Masterclass','Illustration'],['Branding','Soon'],['Logo','Soon']];
+const PR=[['TCP Portal','UI/UX'],['ASIA COOP','UI/UX'],['PSO 7 Habits','UI/UX'],['VLU Websites','UI/UX'],['VLGo','UI/UX'],['UTSync','UI/UX'],['PBMS','UI/UX'],['Con Cà Con Kê','Illustration'],['Marketing Leadership Masterclass','Illustration'],['Branding','Soon'],['Logo','Soon']];
 /* one-line descriptor shown in grey beside each project name: placeholders, edit freely */
-const DESC=['Internal HR portal','Landing page','Landing page','University website','University websites','Mobile app','Sync platform','Management system',"Children's book illustration",'Course key visuals','Brand identity','Logo design'];
+const DESC=['Internal HR portal','Landing page','Landing page','University websites','Mobile app','Sync platform','Management system',"Children's book illustration",'Course key visuals','Brand identity','Logo design'];
 /* projects with a case study page */
-const PAGE={0:'project-tcp-portal.html',1:'project-asia-coop.html'};
+const PAGE={0:'project-tcp-portal.html',1:'project-asia-coop.html',2:'project-pso-7-habits.html'};
 const COL={'UI/UX':['var(--green-500)','var(--cyan-200)','var(--yellow-400)','var(--purple-300)'],'Illustration':['var(--purple-300)','var(--orange-100)'],'Soon':['var(--paper-200)']};
 const ACC=['var(--purple-300)','var(--green-500)','var(--orange-500)','var(--cyan-400)'];
 const lab=c=>c==='Soon'?'Coming soon':c;
@@ -187,13 +187,13 @@ let filt='UI/UX',pg=0;const phone=matchMedia('(max-width:600px)');const cnt=PR.r
 $('filters').innerHTML=['UI/UX','Illustration','Soon'].map(f=>`<button type="button" data-f="${f}" aria-pressed="${f===filt}">${f==='Soon'?'Branding & Logo':f}<span class="n">${cnt[f]}</span></button>`).join('');
 const GO='<span class="go"><svg aria-hidden="true"><use href="#arr"/></svg></span>';
 /* projects with a real cover screenshot (used in the hover preview and the tablet/phone cover) */
-const COVER={0:'assets/projects/tcp-portal/dashboard-employee.png',1:'assets/projects/asia-coop/hero.jpg'};
+const COVER={0:'assets/projects/tcp-portal/dashboard-employee.png',1:'assets/projects/asia-coop/hero.jpg',2:'assets/projects/pso-7-habits/hero.jpg'};
 const art=(p,i)=>COVER[i]?`<span class="mk mk-img" aria-hidden="true"><img src="${COVER[i]}" alt="" loading="lazy" decoding="async"></span>`:p[1]==='Illustration'?'<span class="sh2" aria-hidden="true"><i></i><i></i></span>':p[1]==='Soon'?'':`<span class="mk" aria-hidden="true"><span class="tb"><i></i><i></i><i></i></span><span class="bd"><span><s></s><s></s><s></s><u style="background:${ACC[i%4]}"></u></span><em style="background:${ACC[(i+1)%4]}"></em></span></span>`;
 /* pages: 3 projects a page on phones, 5 on tablet and desktop */
 const render=()=>{const all=PR.map((p,i)=>[...p,i]).filter(p=>filt==='All'||p[1]===filt);const k={};
  const bg=p=>{const c=COL[p[1]];k[p[1]]=(k[p[1]]||0)+1;return c[(k[p[1]]-1)%c.length]};
  const per=phone.matches?3:5,pages=Math.ceil(all.length/per);pg=Math.min(pg,pages-1);
- all.forEach(p=>{if(p[1]!=='Soon')p.bgc=bg(p)});all.forEach(p=>{if(p[2]===0)p.bgc='#4b55c4';if(p[2]===1)p.bgc='#ffffff'});const list=all.slice(pg*per,pg*per+per);
+ all.forEach(p=>{if(p[1]!=='Soon')p.bgc=bg(p)});all.forEach(p=>{if(p[2]===0)p.bgc='#4b55c4';if(p[2]===1)p.bgc='#ffffff';if(p[2]===2)p.bgc='#4e2a84'});const list=all.slice(pg*per,pg*per+per);
  const pa=$('pager');pa.hidden=pages<2;pa.innerHTML=pages<2?'':`<button type="button" class="pg-a" data-p="${pg-1}" aria-label="Previous page"${pg?'':' disabled'}><svg aria-hidden="true"><use href="#arr"/></svg></button>`+Array.from({length:pages},(_,i)=>`<button type="button" class="pg-n" data-p="${i}"${i===pg?' aria-current="page"':''} aria-label="Page ${i+1}">${i+1}</button>`).join('')+`<button type="button" class="pg-a" data-p="${pg+1}" aria-label="Next page"${pg<pages-1?'':' disabled'}><svg aria-hidden="true"><use href="#arr"/></svg></button>`;
  const L=$('plist');L.classList.remove('flip');L.innerHTML=list.map((p,i)=>{const soon=p[1]==='Soon',n=String(p[2]+1).padStart(2,'0');
   return `<li style="--i:${Math.min(i,8)}"${soon?' class="soon"':` data-bg="${p.bgc}" data-i="${p[2]}"`}>${soon?'<span class="pl">':`<a class="pl" href="${PAGE[p[2]]||'#work'}">`}<span class="no">${n}</span><span class="nm">${esc(p[0])}<small>${esc(DESC[p[2]]||'')}</small></span>${soon?`<span class="tg">${lab(p[1])}</span>`:''}${soon?'':GO}${soon?'':`<span class="tp" aria-hidden="true"><span><span class="tc" style="background:${p.bgc}">${art(PR[p[2]],p[2])}</span></span></span>`}${soon?'</span>':'</a>'}</li>`}).join('');void L.offsetWidth;L.classList.add('flip')};
