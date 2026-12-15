@@ -7,7 +7,7 @@ The styleguide shows the same map under **08 · Templates**.
 1. **Hero** (dark panel): All projects button, project name + year, one-line summary with one orange highlight, 3 tags.
 2. **Cover**: desktop browser window + phone (real mobile view) on the product's colour. Phones show only the phone.
 3. **01 Overview**: sticky left column (heading, 2 short paragraphs, Platform / Responsive design / Tools) and the story on the right: The challenge → The approach (3 role cards) → Design principle quote → The result + 4 bullets. No mockups here.
-4. **02 Showcase**: bento 3×3 (`a a b / a a c / d e f`), one desktop screen per module in a browser frame. On phones it becomes a swipe carousel (next screen peeks in, orange dot marks the current one).
+4. **02 Showcase**: bento 3×3 (`a a b / a a c / d e f`), one desktop screen per module in a browser frame. On phones it becomes a swipe carousel of the mobile screens in phone frames (next screen peeks in, orange dot marks the current one); tablet keeps the desktop screens.
 5. **03 Design system**: 4 product swatches + type card, white panel.
 6. **04 More work**: 2 next-project cards.
 7. **05 Contact + footer**: identical to the homepage.
