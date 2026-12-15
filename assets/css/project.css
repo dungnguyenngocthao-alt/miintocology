@@ -49,6 +49,9 @@
 .cs-hero h1 sup{font:600 20px/1 var(--font-sans);letter-spacing:0;vertical-align:top;margin-left:12px;position:relative;top:12px}
 .cs-sub{margin:0;font:500 28px/36px var(--font-display);letter-spacing:-.03em;text-wrap:balance}
 .cs-sub em{font-style:normal;background:var(--orange-500);color:#fff;border-radius:var(--radius-sm);padding:0 8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+/* keep the highlighted phrase on one line so the pill never splits (wraps only on very narrow screens) */
+.cs-sub em{white-space:nowrap}
+@media(max-width:340px){.cs-sub em{white-space:normal}}
 .cs-tags{display:flex;flex-wrap:wrap;gap:8px}
 .cs-tags span{font:600 14px/20px var(--font-sans);padding:8px 16px;border-radius:var(--radius-pill);background:#fff}
 /* dark hero: light chips, green current crumb */
