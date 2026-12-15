@@ -106,6 +106,7 @@
    <figure class="bg-tile bg-e shot"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>portal.talentconnectplus.edu.vn</span></div><div class="scr"><img src="assets/projects/tcp-portal/gallery/announce-employee.png" alt="Announcements and events board with filters by organisation" width="1600" height="1000" loading="lazy" decoding="async"></div></div><figcaption>Announcements &amp; events</figcaption></figure>
    <figure class="bg-tile bg-f shot"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>portal.talentconnectplus.edu.vn</span></div><div class="scr"><img src="assets/projects/tcp-portal/gallery/policy-hr.png" alt="HR policies by category, admin view" width="1600" height="1000" loading="lazy" decoding="async"></div></div><figcaption>HR policies</figcaption></figure>
   </div>
+  <div class="bg-dots" id="bgDots" aria-hidden="true"></div>
  </section>
 
  <!-- 6 · DESIGN SYSTEM: palette + type -->
@@ -180,6 +181,10 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
  e.preventDefault();const off=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0,y0=scrollY,y1=Math.max(0,Math.min(t.getBoundingClientRect().top+scrollY-off,document.documentElement.scrollHeight-innerHeight));
  if(reduce){scrollTo(0,y1);return}const d=Math.min(1200,Math.max(600,Math.abs(y1-y0)*.35)),t0=performance.now(),ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,html=document.documentElement;html.style.scrollBehavior='auto';
  const step=n=>{const k=Math.min(1,(n-t0)/d);scrollTo(0,y0+(y1-y0)*ease(k));if(k<1)requestAnimationFrame(step);else html.style.scrollBehavior=''};requestAnimationFrame(step)});
+/* showcase on phones: a swipe carousel with dots */
+{const g=document.querySelector('.bento-g'),dots=$('bgDots');if(g&&dots){const t=[...g.children];dots.innerHTML=t.map(()=>'<i></i>').join('');const ds=[...dots.children];
+ const upd=()=>{const c=g.scrollLeft+g.clientWidth/2;let k=0,best=1e9;t.forEach((el,i)=>{const m=el.offsetLeft-g.offsetLeft+el.clientWidth/2,dd=Math.abs(m-c);if(dd<best){best=dd;k=i}});ds.forEach((d,i)=>d.classList.toggle('on',i===k))};
+ g.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});upd()}}
 /* click a mockup to see it large; previous / next (buttons, arrow keys, swipe) step through every screen on the page */
 {const lb=$('lb'),im=$('lbImg'),imgs=[...document.querySelectorAll('.shot img')];let last=null,cur=0;
  const set=k=>{cur=(k+imgs.length)%imgs.length;const s=imgs[cur];im.src=s.src;im.alt=s.alt;$('lbCount').textContent=String(cur+1).padStart(2,'0')+' / '+String(imgs.length).padStart(2,'0')};
@@ -207,12 +212,12 @@ let raf;addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnim
  W.addEventListener('pointermove',e=>{[tx,ty]=pt(e)});W.addEventListener('pointerleave',()=>{on=false;W.classList.remove('on')})}}
 /* reveal: titles rise word by word, blocks fade up, numbers count */
 if(!reduce){document.documentElement.classList.add('mo');
- document.querySelectorAll('.sh h2').forEach(h=>{let i=0;h.innerHTML=h.textContent.trim().split(/\s+/).map(w=>`<span class="w"><span style="--i:${i++}">${w.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span></span>`).join(' ')});
+ document.querySelectorAll('.sh h2, .cs-side h2').forEach(h=>{let i=0;h.innerHTML=h.textContent.trim().split(/\s+/).map(w=>`<span class="w"><span style="--i:${i++}">${w.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span></span>`).join(' ')});
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
  /* scroll triggers: every block fades up as it enters; siblings in a group (gallery tiles, swatches, cards, steps, wins) stagger by 80ms */
  const groups=['.steps > li','.bento-g > .bg-tile','.sw-row > .sw, .sys > .type','.more-grid > .mc','.wins > li','.contact > *'];
  groups.forEach(sel=>{const els=[...document.querySelectorAll(sel)];els.forEach((el,i)=>el.style.setProperty('--d',(i%6)*80+'ms'))});
- document.querySelectorAll('.cs .rv,.sh,.block,.steps li,.bento-g > .bg-tile,.sw,.sys > .type,.more-grid > .mc,.wins > li,.quote,.contact > *,.cs-hero .cs-title,.cs-hero .cs-tags').forEach(el=>{el.classList.add('rv');io.observe(el)});
+ document.querySelectorAll('.cs .rv,.sh,.cs-side h2,.block,.steps li,.bento-g > .bg-tile,.sw,.sys > .type,.more-grid > .mc,.wins > li,.quote,.contact > *,.cs-hero .cs-title,.cs-hero .cs-tags').forEach(el=>{el.classList.add('rv');io.observe(el)});
  /* cover: opens like a curtain as it scrolls in */
  const cov=document.querySelector('.shot.duo');if(cov){cov.classList.add('rv','grow');io.observe(cov)}
  const count=b=>{const end=parseFloat(b.dataset.n),t0=performance.now();const st=n=>{const k=Math.min(1,(n-t0)/1400);b.textContent=Math.round(end*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)};

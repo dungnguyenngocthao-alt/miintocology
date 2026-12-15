@@ -116,7 +116,6 @@
 .cs-side .sticky{position:sticky;top:112px;display:flex;flex-direction:column;gap:20px}
 .cs-side .k{display:flex;align-items:center;gap:10px}
 .cs-side .k b{display:inline-grid;place-items:center;min-width:36px;height:24px;padding:0 8px;border-radius:var(--radius-pill);background:var(--charcoal);color:#fff;font:inherit}
-.cs-side h2{font-size:40px;line-height:44px}
 .cs-side .lead{margin:0;font-size:16px;line-height:26px}
 .side-list{margin:8px 0 0;display:flex;flex-direction:column;gap:16px;padding-top:20px;border-top:1px solid var(--paper-200)}
 .side-list dt{color:var(--muted);margin-bottom:4px}
@@ -203,7 +202,6 @@
  .cs-meta dd{font-size:14px;line-height:22px}
  .shot.cover{aspect-ratio:4/3}.shot.duo{padding:8% 5% 14%}.duo-in{padding-right:16%}.phone{width:30%} .shot figcaption{left:12px;bottom:12px}.shot .mk{display:block}
  .cs-nums{grid-template-columns:minmax(0,1fr)}.cs-nums div{min-height:0;flex-direction:row;align-items:flex-end}
- .cs-side h2{font-size:32px;line-height:36px}
  .block h3{font-size:24px;line-height:32px}
  .block p{font-size:14px;line-height:24px}
  .steps{grid-template-columns:minmax(0,1fr)}
@@ -327,3 +325,19 @@
 /* title and summary line up on their middles */
 .cs-title{align-items:center}
 .cs-side .lead + .lead{margin-top:-8px}
+/* showcase on phones: horizontal swipe carousel */
+.bg-dots{display:none}
+@media(max-width:600px){
+ .bento-g{grid-template-columns:none;grid-template-areas:none;grid-auto-flow:column;grid-auto-columns:86%;grid-template-rows:auto;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(-1*var(--sec));padding:0 var(--sec);scroll-padding:0 var(--sec);overscroll-behavior-x:contain}
+ .bento-g::-webkit-scrollbar{display:none}
+ .bento-g > .bg-tile{grid-area:auto;scroll-snap-align:start}
+ .bg-dots{display:flex;justify-content:center;gap:6px;margin-top:16px}
+ .bg-dots i{width:6px;height:6px;border-radius:99px;background:var(--paper-200);transition:width .3s,background-color .3s}
+ .bg-dots i.on{width:18px;background:var(--orange-500)}
+}
+/* the Overview title behaves like every other section title: same size, words rise in, orange on hover */
+.mo .cs-side h2 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.mo .cs-side h2 .w>span{display:inline-block;transform:translateY(110%);transition:transform .9s cubic-bezier(.2,.8,.2,1),color .7s ease;transition-delay:calc(var(--i)*70ms + 120ms),0s}
+.mo .cs-side h2.in .w>span{transform:none}
+.cs-side h2 .w>span{transition:color .7s ease}
+@media(hover:hover){.cs-side h2 .w:hover>span{color:var(--orange-500);transition-duration:.08s}.mo .cs-side h2 .w:hover>span{transition-duration:.9s,.08s}}

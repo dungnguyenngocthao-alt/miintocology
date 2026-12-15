@@ -414,7 +414,7 @@ footer a{text-decoration:none;color:var(--muted)}footer a:hover{color:var(--ink)
    <div class="tm dark"><b>Hero</b><span>Nút All projects · Tên dự án + năm · câu tóm tắt có 1 cụm highlight cam · 3 tag</span></div>
    <div class="tm prod"><b>Cover</b><span>Cửa sổ desktop + điện thoại (bản mobile thật) trên nền màu của sản phẩm</span></div>
    <div class="tm split"><div><b>01 Overview</b><span>Cột trái dính: tiêu đề, 2 đoạn, Platform · Responsive · Tools</span></div><div><b>Câu chuyện</b><span>The challenge → The approach (3 thẻ vai trò) → câu Design principle → The result + 4 bullet</span></div></div>
-   <div class="tm"><b>02 Showcase</b><span>Bento 3×3 (a a b / a a c / d e f), mỗi module một màn desktop trong khung trình duyệt, bấm để xem lớn</span></div>
+   <div class="tm"><b>02 Showcase</b><span>Bento 3×3 (a a b / a a c / d e f), mỗi module một màn desktop trong khung trình duyệt, bấm để xem lớn. Điện thoại: carousel vuốt ngang</span></div>
    <div class="tm"><b>03 Design system</b><span>4 ô màu của sản phẩm + thẻ kiểu chữ, nền trắng</span></div>
    <div class="tm dark"><b>04 More work</b><span>2 thẻ dự án tiếp theo</span></div>
    <div class="tm green"><b>05 Contact + footer</b><span>Giống hệt trang chủ</span></div>
@@ -424,7 +424,7 @@ footer a{text-decoration:none;color:var(--muted)}footer a:hover{color:var(--ink)
    <article class="card"><h3>Màu</h3><ul><li>Chỉ mockup (nền cover, nền ô showcase, bảng màu Design system) dùng màu của sản phẩm.</li><li>Phần còn lại giữ màu site: thẻ vai trò cam / tím / vàng nhạt, câu Design principle nền xanh primary, eyebrow mục 01 màu cam.</li></ul></article>
    <article class="card"><h3>Ảnh</h3><ul><li>Chụp từ file thiết kế bằng Chrome headless, desktop 1440px, mobile 390px (khung iframe để ra đúng bản responsive).</li><li>PNG, resample về khoảng gấp 2 kích thước hiển thị.</li><li>Không đưa tên, email thật của người khác: đổi sang tên mẫu trên bản chép rồi mới chụp.</li></ul></article>
    <article class="card"><h3>Tương tác</h3><ul><li>Bấm ảnh mockup → xem lớn, có trước / sau, phím mũi tên, vuốt, Esc để đóng.</li><li>Mockup không nhảy khi hover.</li><li>Cuộn tới thì khối hiện dần, các nhóm (thẻ, ô, bullet) hiện lần lượt cách 80ms; cover mở như kéo rèm. Tắt khi người xem bật giảm chuyển động.</li></ul></article>
-   <article class="card"><h3>Nội dung</h3><ul><li>Tiêu đề ngắn, kết thúc bằng dấu chấm.</li><li>Đánh số mục liên tục 01 → 05.</li><li>Điện thoại: bỏ breadcrumb, cover chỉ hiện điện thoại, showcase xếp 1 cột.</li></ul></article>
+   <article class="card"><h3>Nội dung</h3><ul><li>Tiêu đề ngắn, kết thúc bằng dấu chấm. Mọi tiêu đề mục (kể cả 01 Overview) cùng một style: 48 / 40 / 32px, chữ trồi lên khi cuộn tới, hover chữ chuyển cam.</li><li>Đánh số mục liên tục 01 → 05.</li><li>Điện thoại: không breadcrumb, cover chỉ hiện điện thoại, Showcase thành carousel vuốt ngang (màn kế tiếp ló ra, chấm cam chỉ vị trí).</li></ul></article>
    <article class="card"><h3>Làm trang mới</h3><ol><li>Chép <code>project-tcp-portal.html</code> thành <code>project-&lt;tên&gt;.html</code>.</li><li>Đổi nội dung theo sơ đồ bên trái, đặt ảnh vào <code>assets/projects/&lt;tên&gt;/</code>.</li><li>Đổi bảng màu mockup ở cuối <code>assets/css/project.css</code> (khối “TCP Portal theme”).</li><li>Trên trang chủ: thêm vào <code>PAGE</code> và <code>COVER</code> trong script để dòng dự án mở trang mới và dùng ảnh thật.</li></ol><a class="tpl-link" href="../project-tcp-portal.html">Xem trang mẫu TCP Portal →</a></article>
   </div>
  </div>
