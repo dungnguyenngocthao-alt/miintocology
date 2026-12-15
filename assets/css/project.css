@@ -358,4 +358,6 @@
 @media(max-width:600px){.t-asia .bento-g .browser{box-shadow:0 18px 40px rgba(154,8,8,.18),0 0 0 1px rgba(154,8,8,.06)}}
 
 /* Overview: small button to the live product */
-.cs-side .visit{align-self:flex-start}
+.cs-side .visit{align-self:flex-start;background:var(--orange-500);color:#fff} /* coral with a white label (user's choice; 2.7:1) */
+.cs-side .visit:hover{background:var(--green-500);color:var(--charcoal)} /* hover turns brand green, charcoal label */
+.cs-side .visit:active{background:var(--green-600)}
