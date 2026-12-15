@@ -371,3 +371,37 @@
 .cs.t-pso .duo .desk,.cs.t-pso .phone{box-shadow:0 40px 80px rgba(20,4,40,.4),0 6px 14px rgba(20,4,40,.22)}
 .t-pso .bg-tile .browser{box-shadow:0 18px 40px rgba(38,8,65,.14),0 0 0 1px rgba(38,8,65,.06)}
 @media(max-width:600px){.t-pso .bento-g .browser{box-shadow:0 18px 40px rgba(38,8,65,.18),0 0 0 1px rgba(38,8,65,.06)}}
+
+/* ===== VLU Websites theme (VLU red + blue) ===== */
+.t-vlu .cs-sys .type{background:#f5f5f5} /* type card matches the grey detail cards */
+.cs.t-vlu{--p-navy:#1f2251;--p-peri:#d72134;--p-50:#f6f6fb;--p-100:#ececf4;--p-200:#d2d3dc;--p-slate:#797a97;--p-ink:#1f2251}
+
+
+/* ===== extension blocks for case studies (first used by VLU Websites) =====
+   cover-flat: a finished cover image from the design file, shown as is
+   ds-more: a detailed design system under the swatches: ramps, themes, type scale, components */
+.shot.cover-flat{aspect-ratio:16/9}
+.ds-more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);margin-top:var(--gap)}
+.dsc{display:flex;flex-direction:column;gap:12px;padding:var(--in);border-radius:var(--r2);background:#f5f5f5} /* light grey (gray-100) */
+.dsc>.mono{color:var(--muted)}
+.dsc>.mono:not(:first-child){margin-top:8px}
+.ramp{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center}
+.ramp b,.themes b{font-size:14px;line-height:20px;font-weight:600}
+.chips{display:flex;gap:4px}
+.chips i{flex:1;height:32px;border-radius:6px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.sys-c{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;font-weight:600}
+.sys-c span{display:inline-flex;align-items:center;gap:8px}
+.sys-c i{width:20px;height:20px;border-radius:50%;background:var(--c)}
+.grad{height:40px;border-radius:var(--radius-md);background:linear-gradient(90deg,#ba2542,#3b387d)}
+.themes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.themes li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center}
+.themes .chips i{height:24px}
+.tscale{margin:0;display:flex;flex-direction:column}
+.tscale div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid #e5e5e5}
+.tscale div:first-child{border-top:0;padding-top:0}
+.tscale dt{font-size:14px;color:var(--muted)}
+.tscale dd{margin:0;font-size:15px;line-height:22px;font-weight:600}
+@media(max-width:1024px){.ds-more{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+ .ramp{grid-template-columns:minmax(0,1fr);gap:6px}.themes li{grid-template-columns:minmax(0,1fr);gap:6px}.tscale div{grid-template-columns:minmax(0,1fr);gap:2px}
+}

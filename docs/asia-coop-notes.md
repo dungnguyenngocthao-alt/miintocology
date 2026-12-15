@@ -19,4 +19,5 @@ Source for `project-asia-coop.html`. Update here first, then the page.
 - The pages are public marketing pages; student names and photos are as published by UEH.ISB
 
 ## To confirm
-- Year (2026) and Tools (Figma, Claude AI) are assumed from the TCP Portal page
+- Tools: Claude AI only (confirmed by the owner)
+- Year (2026) is assumed from the TCP Portal page
