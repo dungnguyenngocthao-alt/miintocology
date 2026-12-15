@@ -281,6 +281,24 @@ footer a{text-decoration:none;color:var(--muted)}footer a:hover{color:var(--ink)
 .nav .bar{position:relative;overflow:hidden}
 .nav .bar::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--green-500);transform-origin:0 50%;transform:scaleX(var(--sp,0))}
 @media(prefers-reduced-motion:reduce){.mo .rv{opacity:1;transform:none}.mo .tile,.mo .track>*,.mo .hero h1 .w>span{animation:none;transform:none}.cos ul.mq .mq-in{animation:none}}
+/* 08 · templates: case study page map + rules */
+.tpl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:var(--gap);align-items:start}
+.tpl-map{display:flex;flex-direction:column;gap:8px;position:sticky;top:120px}
+.tm{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:var(--radius-lg);background:#fff;box-shadow:inset 0 0 0 1px var(--paper-200)}
+.tm b{font:700 16px/22px var(--font-display)}.tm span{font-size:14px;line-height:20px;color:var(--muted)}
+.tm.dark{background:var(--charcoal);color:#fff;box-shadow:none}.tm.dark span{color:#d6d1c6}
+.tm.prod{background:#4b55c4;color:#fff;box-shadow:none;min-height:96px}.tm.prod span{color:#e3e6ff}
+.tm.green{background:var(--green-500);box-shadow:none}.tm.green span{color:var(--charcoal)}
+.tm.split{flex-direction:row;gap:8px;padding:8px;background:var(--paper-100);box-shadow:none}
+.tm.split>div{flex:1;display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:var(--radius-md);background:#fff}
+.tpl-rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.tpl-rules .card{padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.tpl-rules h3{font-size:18px;line-height:24px}
+.tpl-rules ul,.tpl-rules ol{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:22px}
+.tpl-rules code{font-family:var(--font-mono,monospace);font-size:13px;background:var(--paper-100);padding:1px 6px;border-radius:6px}
+.tpl-link{margin-top:4px;font-weight:700;color:var(--orange-600);text-decoration:none}
+@media(max-width:1024px){.tpl{grid-template-columns:minmax(0,1fr)}.tpl-map{position:static}}
+@media(max-width:600px){.tpl-rules{grid-template-columns:minmax(0,1fr)}.tm.split{flex-direction:column}}
 </style>
 </head>
 <body>
@@ -389,6 +407,28 @@ footer a{text-decoration:none;color:var(--muted)}footer a:hover{color:var(--ink)
  <div class="head"><div><span class="mono kick">07 · Guidelines</span><h2>Nên &amp; không nên</h2></div><p>Một vài quy tắc dùng hệ thống, rút từ README của design system.</p></div>
  <div class="dd" id="dd"></div>
 </section>
+<section class="view" data-view="templates" hidden>
+ <div class="head"><div><span class="mono kick">08 · Templates</span><h2>Trang case study</h2></div><p>Bố cục chuẩn cho trang chi tiết dự án, lấy từ TCP Portal. Dùng lại cho mọi dự án tương tự: chỉ đổi nội dung, ảnh và bảng màu mockup.</p></div>
+ <div class="tpl">
+  <div class="tpl-map" aria-label="Sơ đồ bố cục trang case study">
+   <div class="tm dark"><b>Hero</b><span>Nút All projects · Tên dự án + năm · câu tóm tắt có 1 cụm highlight cam · 3 tag</span></div>
+   <div class="tm prod"><b>Cover</b><span>Cửa sổ desktop + điện thoại (bản mobile thật) trên nền màu của sản phẩm</span></div>
+   <div class="tm split"><div><b>01 Overview</b><span>Cột trái dính: tiêu đề, 2 đoạn, Platform · Responsive · Tools</span></div><div><b>Câu chuyện</b><span>The challenge → The approach (3 thẻ vai trò) → câu Design principle → The result + 4 bullet</span></div></div>
+   <div class="tm"><b>02 Showcase</b><span>Bento 3×3 (a a b / a a c / d e f), mỗi module một màn desktop trong khung trình duyệt, bấm để xem lớn</span></div>
+   <div class="tm"><b>03 Design system</b><span>4 ô màu của sản phẩm + thẻ kiểu chữ, nền trắng</span></div>
+   <div class="tm dark"><b>04 More work</b><span>2 thẻ dự án tiếp theo</span></div>
+   <div class="tm green"><b>05 Contact + footer</b><span>Giống hệt trang chủ</span></div>
+  </div>
+  <div class="tpl-rules">
+   <article class="card"><h3>Khoảng cách &amp; bo góc</h3><ul><li>Mọi khối trong câu chuyện cách đều nhau: 24 / 20 / 16px (desktop / tablet / điện thoại), kể cả giữa 3 thẻ vai trò.</li><li>Trong một khối: 12px. Cột Overview: 20px (16px khi xếp dọc).</li><li>Khối lớn bo theo hero (40px, 24px trên điện thoại); thẻ bên trong bo 24px (12px).</li></ul></article>
+   <article class="card"><h3>Màu</h3><ul><li>Chỉ mockup (nền cover, nền ô showcase, bảng màu Design system) dùng màu của sản phẩm.</li><li>Phần còn lại giữ màu site: thẻ vai trò cam / tím / vàng nhạt, câu Design principle nền xanh primary, eyebrow mục 01 màu cam.</li></ul></article>
+   <article class="card"><h3>Ảnh</h3><ul><li>Chụp từ file thiết kế bằng Chrome headless, desktop 1440px, mobile 390px (khung iframe để ra đúng bản responsive).</li><li>PNG, resample về khoảng gấp 2 kích thước hiển thị.</li><li>Không đưa tên, email thật của người khác: đổi sang tên mẫu trên bản chép rồi mới chụp.</li></ul></article>
+   <article class="card"><h3>Tương tác</h3><ul><li>Bấm ảnh mockup → xem lớn, có trước / sau, phím mũi tên, vuốt, Esc để đóng.</li><li>Mockup không nhảy khi hover.</li><li>Cuộn tới thì khối hiện dần, các nhóm (thẻ, ô, bullet) hiện lần lượt cách 80ms; cover mở như kéo rèm. Tắt khi người xem bật giảm chuyển động.</li></ul></article>
+   <article class="card"><h3>Nội dung</h3><ul><li>Tiêu đề ngắn, kết thúc bằng dấu chấm.</li><li>Đánh số mục liên tục 01 → 05.</li><li>Điện thoại: bỏ breadcrumb, cover chỉ hiện điện thoại, showcase xếp 1 cột.</li></ul></article>
+   <article class="card"><h3>Làm trang mới</h3><ol><li>Chép <code>project-tcp-portal.html</code> thành <code>project-&lt;tên&gt;.html</code>.</li><li>Đổi nội dung theo sơ đồ bên trái, đặt ảnh vào <code>assets/projects/&lt;tên&gt;/</code>.</li><li>Đổi bảng màu mockup ở cuối <code>assets/css/project.css</code> (khối “TCP Portal theme”).</li><li>Trên trang chủ: thêm vào <code>PAGE</code> và <code>COVER</code> trong script để dòng dự án mở trang mới và dùng ảnh thật.</li></ol><a class="tpl-link" href="../project-tcp-portal.html">Xem trang mẫu TCP Portal →</a></article>
+  </div>
+ </div>
+</section>
 </main>
 
 <footer><div class="wrap"><div><b>miintocology. design system</b><div class="muted">Nguồn: Figma “[Dung] Self-branding (Copy)” và 3 trang tham khảo.</div></div><nav id="fnav"></nav></div></footer>
@@ -415,7 +455,7 @@ const btn=(v,o={})=>{const sz=o.s||'small',icon=o.icon||'right',chip=!o.load&&ic
  const tag=o.href?'a':'button';const attr=o.href?` href="${o.href}" style="text-decoration:${v==='text'?'underline':'none'}"`:` type="button"${o.dis?' disabled':''}${o.load?' aria-busy="true" aria-label="Đang tải"':''}`;
  return `<${tag} class="${cls.join(' ')}"${attr}>${inner}</${tag}>`};
 
-const views=[['tong-quan','Tổng quan'],['logo','Logo'],['mau-sac','Màu sắc'],['chu','Chữ'],['layout','Layout'],['hieu-ung','Hiệu ứng'],['components','Components'],['guidelines','Guidelines']];
+const views=[['tong-quan','Tổng quan'],['logo','Logo'],['mau-sac','Màu sắc'],['chu','Chữ'],['layout','Layout'],['hieu-ung','Hiệu ứng'],['components','Components'],['guidelines','Guidelines'],['templates','Templates']];
 $('links').innerHTML=views.map(v=>`<a href="#${v[0]}">${v[1]}</a>`).join('');
 $('fnav').innerHTML=views.slice(1).map(v=>`<a href="#${v[0]}">${v[1]}</a>`).join('');
 $('heroActs').innerHTML=btn('filled',{s:'large',label:'Xem màu sắc',href:'#mau-sac'})+btn('outlined',{s:'large',label:'Components',href:'#components'});
@@ -423,7 +463,7 @@ $('heroActs').innerHTML=btn('filled',{s:'large',label:'Xem màu sắc',href:'#ma
 /* stats + chapters */
 const nTy=T.type.groups.reduce((a,g)=>a+g.styles.length,0);
 $('stats').innerHTML=[[T.color.tokens.length,'Color tokens'],[nTy,'Type styles'],[3,'Font families'],[T.radius.tokens.length,'Radius steps']].map(s=>`<div><b>${s[0]}</b><span class="mono muted">${s[1]}</span></div>`).join('');
-const CH=[['logo','01','Logo','Logo chữ, ba màu mực, khoảng trống an toàn.'],['mau-sac','02','Màu sắc','Xanh cỏ, giấy kem, than chì, coral và màu phụ.'],['chu','03','Chữ','Space Grotesk, Manrope, IBM Plex Mono.'],['layout','04','Layout','Spacing 4px, container, lưới cột, bo góc.'],['hieu-ung','05','Hiệu ứng','Texture chấm nhẹ, bóng đổ, gradient.'],['components','06','Components','Button pill kèm chip, carousel.'],['guidelines','07','Guidelines','Nên và không nên khi dùng hệ thống.']];
+const CH=[['logo','01','Logo','Logo chữ, ba màu mực, khoảng trống an toàn.'],['mau-sac','02','Màu sắc','Xanh cỏ, giấy kem, than chì, coral và màu phụ.'],['chu','03','Chữ','Space Grotesk, Manrope, IBM Plex Mono.'],['layout','04','Layout','Spacing 4px, container, lưới cột, bo góc.'],['hieu-ung','05','Hiệu ứng','Texture chấm nhẹ, bóng đổ, gradient.'],['components','06','Components','Button pill kèm chip, carousel.'],['guidelines','07','Guidelines','Nên và không nên khi dùng hệ thống.'],['templates','08','Templates','Trang case study cho từng dự án.']];
 $('chapters').innerHTML=CH.map(c=>`<a class="card chap" href="#${c[0]}"><div class="row"><span class="mono muted">${c[1]}</span><span class="go">${ARR}</span></div><div><h3>${c[2]}</h3><p>${c[3]}</p></div></a>`).join('');
 
 /* colour */

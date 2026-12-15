@@ -324,3 +324,6 @@
 .mo .cs .shot.duo.grow.in{clip-path:inset(0 round var(--r1))}
 .mo .cs .shot.duo.grow.in .duo-in{scale:1}
 .mo .cs .cs-hero .cs-title.rv{transition-delay:120ms}.mo .cs .cs-hero .cs-tags.rv{transition-delay:240ms}
+/* title and summary line up on their middles */
+.cs-title{align-items:center}
+.cs-side .lead + .lead{margin-top:-8px}
