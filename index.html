@@ -215,7 +215,7 @@ phone.addEventListener('change',()=>{pg=0;render()});
 
 /* contact */
 $('contactActs').innerHTML=btn('outlined','Copy email',{id:'copy'});
-$('links').innerHTML=[['LinkedIn','Dung Nguyen'],['Behance','Dung Nguyễn']].map(l=>`<a href="#contact"><span><b>${l[0]}</b><small>${esc(l[1])}</small></span><span class="go"><svg aria-hidden="true"><use href="#arr"/></svg></span></a>`).join('');
+$('links').innerHTML=[['LinkedIn','Dung Nguyen','https://www.linkedin.com/in/dung-nguyen-4876a8217'],['Behance','Dung Nguyễn','https://www.behance.net/dungnguyen0806']].map(l=>`<a href="${l[2]}" target="_blank" rel="noopener"><span><b>${l[0]}</b><small>${esc(l[1])}</small></span><span class="go"><svg aria-hidden="true"><use href="#arr"/></svg></span></a>`).join('');
 const toast=$('toast');let tt;const say=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1600)};
 $('copy').addEventListener('click',()=>{navigator.clipboard.writeText($('mail').textContent).then(()=>say('Email copied'),()=>say('Copy blocked: select the address above'))});
 
