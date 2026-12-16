@@ -288,6 +288,8 @@ main>.panel{position:relative}
 .pager .pg-a{background:transparent}.pager .pg-a svg{width:14px;height:14px}
 .pager .pg-a:first-child svg{transform:scaleX(-1)}.pager .pg-a:first-child{margin-right:4px}.pager .pg-a:last-child{margin-left:4px}
 .pager button:disabled{opacity:.3;cursor:default}
+/* no pages: the pager leaves no gap, and the last row gives up its own bottom padding */
+.pager[hidden]{display:none}.plist:has(+.pager[hidden])>li:last-child .pl{padding-bottom:0}
 @media(max-width:1024px){.pager{margin-top:var(--blk)}}
 /* tablet + phone: every project shows its cover under the name, no hover needed */
 @media(max-width:1024px){.plist .tp{display:block}.pv{display:none}.plist .pl{padding-bottom:16px}}

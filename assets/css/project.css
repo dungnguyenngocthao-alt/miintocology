@@ -405,3 +405,91 @@
 @media(max-width:600px){
  .ramp{grid-template-columns:minmax(0,1fr);gap:6px}.themes li{grid-template-columns:minmax(0,1fr);gap:6px}.tscale div{grid-template-columns:minmax(0,1fr);gap:2px}
 }
+
+/* ===== VLGo theme (VLU red + navy) and its blocks: user flow, wireframes, phone showcase, logo ===== */
+.cs.t-vlgo{--p-navy:#1f2251;--p-peri:#d72134;--p-50:#f6f6fb;--p-100:#ececf4;--p-200:#d2d3dc;--p-slate:#797a97;--p-ink:#101129}
+.t-vlgo .cover-flat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* user flow: tabs above one diagram; the diagram keeps a readable size and scrolls sideways on small screens */
+.fl-tabs{display:flex;gap:8px;margin-bottom:var(--gap);overflow-x:auto;scrollbar-width:none}
+.fl-tabs::-webkit-scrollbar{display:none}
+.fl-tabs button{flex:none;min-height:44px;padding:10px 20px;border:0;border-radius:var(--radius-pill);background:#eee;color:var(--charcoal);font:600 16px/24px var(--font-sans);cursor:pointer;transition:background-color .2s,color .2s}
+.fl-tabs button[aria-selected=true]{background:var(--charcoal);color:#fff}
+@media(hover:hover){.fl-tabs button[aria-selected=false]:hover{background:var(--green-500)}}
+.fl-tabs button:focus-visible{outline-offset:-3px}
+.fl-p[hidden]{display:none}
+.fl-p+.fl-p{margin-top:var(--gap)}
+.fl-h{display:flex;justify-content:space-between;align-items:center;gap:12px 32px;padding-top:8px}
+.fl-h p{font-size:16px;line-height:24px;max-width:62ch}
+.fl-s{padding:32px 0 8px;overflow-x:auto;overscroll-behavior-x:contain}
+.fl-s:focus-visible{outline-offset:-3px}
+/* wireframes */
+.wf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+.wf figure{margin:0}
+.wf img{display:block;width:100%;height:auto;border-radius:16px;background:#fff;box-shadow:0 0 0 1px rgba(44,46,42,.1),0 12px 28px rgba(44,46,42,.08);cursor:zoom-in;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.wf img:focus-visible{outline:3px solid var(--orange-500);outline-offset:2px}
+@media(hover:hover){.wf img:hover{transform:translateY(-6px)}}
+/* showcase: phones rising from the bottom of portrait tiles, the app board and the last pair take two columns */
+.app-g{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,460px);grid-template-areas:"a a b c" "d e f f"}
+.app-g .ag-a{grid-area:a}.app-g .ag-b{grid-area:b}.app-g .ag-c{grid-area:c}.app-g .ag-d{grid-area:d}.app-g .ag-e{grid-area:e}.app-g .ag-f{grid-area:f;gap:24px}
+.app-g .bg-tile.shot{background:var(--bg,var(--p-100));box-shadow:none;padding:32px 24px 0}
+.app-g .bg-tile.ag-a{align-items:center;padding:24px;background:linear-gradient(60deg,#1f2251,#8f2340 65%,#d72134)}
+.iso{width:100%;max-width:600px}.iso img{display:block;width:100%;height:auto}
+.pm{flex:none;width:100%;max-width:240px;padding:7px 7px 0;border-radius:38px 38px 0 0;background:#0c0d16;box-shadow:0 18px 40px rgba(16,17,41,.2)}
+.pm.lt{background:#fff;box-shadow:0 18px 40px rgba(16,17,41,.14)}
+.pm img{display:block;width:100%;height:auto;border-radius:31px 31px 0 0}
+/* logo */
+.lg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
+.lg-c{display:grid;place-items:center;padding:32px;border-radius:var(--r2);background:var(--p-100)}
+.lg-c.grid{background:var(--p-50)}
+.lg-c img{display:block;width:100%;max-width:220px;height:auto}
+@media(max-width:1024px){
+ .wf{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+ .app-g{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,400px);grid-template-areas:"a a" "b c" "d e" "f f"}
+ .lg{grid-template-columns:repeat(2,minmax(0,1fr))}.lg-c{padding:24px}
+ .fl-s{margin:0 calc(-1*var(--sec));padding:24px var(--sec) 8px}
+}
+@media(max-width:600px){
+ .fl-tabs,.wf{margin-left:calc(-1*var(--sec));margin-right:calc(-1*var(--sec));padding-left:var(--sec);padding-right:var(--sec)}
+ .fl-tabs button{padding:10px 16px;font-size:14px;line-height:24px}
+ .fl-h{flex-direction:column;align-items:flex-start;gap:4px}.fl-h p{font-size:14px;line-height:22px}
+ .fl-s{padding:16px var(--sec) 8px}
+ /* wireframes swipe sideways, two in view with the next one peeking */
+ .wf{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:42%;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 var(--sec);scrollbar-width:none;padding-top:4px;padding-bottom:4px}
+ .wf::-webkit-scrollbar{display:none}.wf li{scroll-snap-align:start}
+ .app-g{grid-template-columns:none;grid-template-rows:380px;grid-template-areas:none}
+ .app-g > .bg-tile{grid-area:auto!important}
+ .app-g .bg-tile.shot{padding:24px 16px 0}.app-g .bg-tile.ag-a{padding:12px;align-items:center}
+ .app-g .ag-f{gap:12px}.app-g .ag-f .pm{width:calc(50% - 6px);padding:5px 5px 0;border-radius:26px 26px 0 0}.app-g .ag-f .pm img{border-radius:21px 21px 0 0}
+ .lg-c{padding:16px}
+ .t-vlgo .shot.cover-flat{aspect-ratio:1}
+}
+.t-vlgo .shot.cover-flat{background:linear-gradient(60deg,#1f2251,#be1e34)} /* shows while the cover loads */
+@media(max-width:600px){.app-g .bg-tile.ag-f{align-items:flex-end}} /* both phones stand on the tile's bottom edge */
+
+/* user flow drawings (inline SVG, drawn by docs/vlgo-flows.py): styleguide colours and Manrope, flat fills, charcoal text.
+   964 units wide; never drawn under 846px so labels stay 14px or larger, small screens scroll sideways */
+.fw{display:block;width:100%;min-width:846px;height:auto;overflow:visible}
+.fw text{font:600 16px/20px var(--font-sans);letter-spacing:-.01em;fill:var(--charcoal);text-anchor:middle}
+.fw-l path{fill:none;stroke:var(--charcoal);stroke-width:1.75;stroke-linecap:round}
+.fw-ah{fill:none;stroke:var(--charcoal);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.fw-start rect{fill:var(--green-500)}.fw-feat rect{fill:var(--purple-300)}.fw-opt rect{fill:var(--yellow-200)}.fw-step rect{fill:var(--paper-100)}
+.fw-end rect{fill:var(--orange-500)}.fw-d path{fill:var(--charcoal)}.fw .fw-d text{fill:#fff}
+.fw-start text,.fw-feat text,.fw-end text{font-weight:700}
+.fw-yes rect{fill:var(--green-200)}.fw-no rect{fill:var(--orange-100)}.fw .fw-yes text,.fw .fw-no text{font-size:14px;font-weight:700}
+@media(max-width:600px){.wf img{box-shadow:0 0 0 1px rgba(44,46,42,.1)}} /* the swipe row would cut a soft shadow off */
+/* showcase: every phone must run past the tile's bottom edge, so the tile height follows its width (screens are 1.78 times as tall as wide) */
+@media(min-width:1025px){
+ .app-g{grid-template-rows:none;grid-auto-rows:auto}
+ .app-g .bg-tile.shot:not(.ag-a,.ag-f){aspect-ratio:.69;padding:11.5% 8.7% 0}
+ .app-g .ag-a,.app-g .ag-f{contain:size}
+ .app-g .bg-tile:not(.ag-f) .pm{max-width:none}
+}
+@media(max-width:768px){.app-g{grid-template-rows:repeat(4,300px)}}
+@media(max-width:600px){.app-g{grid-template-rows:min(370px,88vw)}}
+/* user flow scroll bar: replaces the browser's own; 6px line inside a 32px touch area */
+.fl-s{scrollbar-width:none}.fl-s::-webkit-scrollbar{display:none}
+.fl-bar{position:relative;height:32px;margin-top:8px;cursor:grab;touch-action:none;user-select:none}
+.fl-bar[hidden]{display:none}
+.fl-bar::before{content:"";position:absolute;inset:13px 0;border-radius:var(--radius-pill);background:var(--paper-100)}
+.fl-bar i{position:absolute;left:0;top:13px;height:6px;border-radius:var(--radius-pill);background:var(--orange-500)}
+.fl-bar.on{cursor:grabbing}.fl-bar.on i{background:var(--orange-600)}
