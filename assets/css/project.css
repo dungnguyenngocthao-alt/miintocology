@@ -166,7 +166,6 @@
 .mc-art .mk{right:8%;top:18%;width:84%;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .mc-b{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px}
 .mc-b>span:first-child{display:flex;flex-direction:column;gap:4px;min-width:0}
-.mc-no{color:var(--muted)}
 .mc-n{font:600 24px/32px var(--font-sans);letter-spacing:-.02em;transition:color .25s}
 .mc-d{font-size:14px;line-height:20px;color:var(--muted)}
 .mc .go{flex:none;width:44px;height:44px;border-radius:50%;background:var(--green-500);display:grid;place-items:center;transition:transform .35s,background-color .25s}
