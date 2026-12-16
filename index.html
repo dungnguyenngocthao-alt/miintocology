@@ -43,7 +43,7 @@
    <div class="about-l">
    <div class="ava" aria-hidden="true"><span class="ava-bg"></span><span class="ava-ph"><img src="assets/about/avatar.png" alt="" width="699" height="700" loading="lazy" decoding="async"></span></div>
    <header class="sh sh-plain">
-    <div><span class="k mono"><b>01</b>About</span><h2 id="about-h">Hello, I'm Miinnt.</h2></div>
+    <div><h2 id="about-h">Hello, I'm Miinnt.</h2></div>
    </header>
    <div class="card sum">
     <span class="mono muted">(Summary)</span>
@@ -61,7 +61,7 @@
  <span class="anc" id="experience" aria-hidden="true"></span>
  <section class="panel mint" aria-labelledby="xp-h">
   <header class="sh">
-   <div><span class="k mono"><b>02</b>Experience</span><h2 id="xp-h">From research to visual.</h2></div>
+   <div><h2 id="xp-h">From research to visual.</h2></div>
   </header>
   <div class="xp" id="xp"></div>
  </section>
@@ -70,7 +70,7 @@
  <span class="anc" id="toolkit" aria-hidden="true"></span>
  <section class="panel" aria-labelledby="tk-h">
   <header class="sh">
-   <div><span class="k mono"><b>03</b>Toolkit</span><h2 id="tk-h">Tools of the trade, AI included.</h2></div>
+   <div><h2 id="tk-h">Tools of the trade, AI included.</h2></div>
   </header>
   <div class="kits" id="tkit"></div>
  </section>
@@ -78,7 +78,7 @@
  <span class="anc" id="work" aria-hidden="true"></span>
  <section class="panel bare" aria-labelledby="work-h">
   <header class="sh">
-   <div><span class="k mono"><b>04</b>Work</span><h2 id="work-h">Featured projects.</h2></div>
+   <div><h2 id="work-h">Featured projects.</h2></div>
    <div class="r"><div class="filters" id="filters" role="group" aria-label="Filter projects"></div></div>
   </header>
   <ol class="plist" id="plist"></ol>
@@ -90,7 +90,7 @@
  <span class="anc" id="contact" aria-hidden="true"></span>
  <section class="panel green" aria-labelledby="contact-h">
   <header class="sh">
-   <div><span class="k mono"><b>05</b>Contact</span><h2 id="contact-h">Let's work together.</h2></div>
+   <div><h2 id="contact-h">Let's work together.</h2></div>
    <div class="r"><p class="lead c-lead">Got a product to shape, a site to build or a story to illustrate? Drop me a line and let's make it happen.</p></div>
   </header>
   <div class="contact">
@@ -136,6 +136,8 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
  W.addEventListener('pointermove',e=>{[tx,ty]=pt(e)});
  W.addEventListener('pointerleave',()=>{on=false;W.classList.remove('on')})}}
 $('menu').innerHTML=SEC.map(s=>`<a href="#${s[0]}"${s[0]==='contact'?' class="m-only"':''}>${s[2]}</a>`).join('');
+/* phones: Contact is the header's Get in touch button, copied into the menu */
+{const c=document.querySelector('.bar>.dds-btn').cloneNode(true);c.classList.add('m-only');$('menu').querySelector('.m-only').replaceWith(c)}
 /* burger (<=768px): toggles the menu panel; a link, Escape or a tap outside closes it */
 {const nav=document.querySelector('.nav'),bt=$('burger'),set=o=>{nav.classList.toggle('open',o);bt.setAttribute('aria-expanded',o);bt.setAttribute('aria-label',o?'Close menu':'Open menu')};
  bt.addEventListener('click',()=>set(!nav.classList.contains('open')));
@@ -267,11 +269,14 @@ if(!reduce){document.documentElement.classList.add('mo');
   ['Illustration',56,'var(--cyan-400)','var(--charcoal)'],['Data',44,'var(--paper-50)','var(--charcoal)'],['',40,'','','star'],['AI',36,'#fff','var(--charcoal)']];
  const B=SPEC.map(([t,r,bg,fg,kind])=>{const el=document.createElement('span');el.className='disc'+(kind?' '+kind:'');if(bg)el.style.background=bg;if(fg)el.style.color=fg;el.textContent=t;box.appendChild(el);return{el,r0:r,r,x:0,y:0,vx:0,vy:0,a:0,va:0}});
  let W=0,H=0,L=0,F=0,k=1,raf=0,vis=true,mx=-1e4,my=-1e4,grab=null,started=false,still=0;
- const G=.55,REST=.5,FR=.993;
- const layout=()=>{W=hero.clientWidth;H=hero.clientHeight;k=W<1000?Math.max(.62,Math.min(.95,W/800)):Math.max(.55,Math.min(1,W/1280));
+ const G=.55,REST=.5,FR=.993,pen=document.createElement('canvas').getContext('2d');
+ const layout=()=>{W=hero.clientWidth;H=hero.clientHeight;k=W<1000?Math.max(.8,Math.min(.95,W/800)):Math.max(.55,Math.min(1,W/1280));
   const h1=hero.querySelector('.intro'),hr=h1.getBoundingClientRect(),r0=hero.getBoundingClientRect(),s=r0.width/W||1;
   L=W<1000?0:Math.min(W*.62,(hr.right-r0.left)/s+24);F=H;
-  B.forEach(b=>{b.r=b.r0*k;b.el.style.width=b.el.style.height=2*b.r+'px';b.el.style.fontSize=(b.r*.28<16?14:Math.round(b.r*.28/4)*4)+'px'})};
+  /* a disc is never smaller than its label: half the text width plus 10px of air */
+  B.forEach(b=>{b.r=b.r0*k;const fs=b.r*.28<16?14:Math.round(b.r*.28/4)*4,t=b.el.textContent;if(t){pen.font=`700 ${fs}px "Space Grotesk",sans-serif`;b.r=Math.max(b.r,pen.measureText(t).width/2+10)}
+   b.el.style.width=b.el.style.height=2*b.r+'px';b.el.style.fontSize=fs+'px'})};
+ document.fonts?.ready.then(()=>{if(W){layout();kick()}});
  /* drop them from a narrow strip at the right so they land as one pile, not spread across */
  const spawn=()=>{const sp=Math.min(W-L,440*k),x0=W-sp;B.forEach((b,i)=>{b.x=x0+b.r+((i*61)%Math.max(1,sp-2*b.r));b.y=-b.r-i*90-Math.random()*40;b.vx=(Math.random()-.5)*2;b.vy=0;b.a=Math.random()*40-20;b.va=0})};
  const step=()=>{let e=0;

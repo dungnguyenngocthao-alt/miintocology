@@ -126,7 +126,7 @@
 
  <!-- 7 · WHAT'S NEXT: two more projects -->
  <section class="panel dark more" aria-labelledby="more-h">
-  <header class="sh"><div><span class="k mono"><b>04</b>More work</span><h2 id="more-h">What's next?</h2></div></header>
+  <header class="sh"><div><h2 id="more-h">What's next?</h2></div></header>
   <div class="more-grid">
    <a class="mc" href="project-asia-coop.html" style="--bg:#ffffff">
     <span class="mc-art"><span class="mk mk-img" aria-hidden="true"><img src="assets/projects/asia-coop/hero.jpg" alt="" loading="lazy" decoding="async"></span></span>
@@ -142,7 +142,7 @@
  <span id="contact" class="anc"></span>
  <section class="panel green" aria-labelledby="contact-h">
   <header class="sh">
-   <div><span class="k mono"><b>05</b>Contact</span><h2 id="contact-h">Let's work together.</h2></div>
+   <div><h2 id="contact-h">Let's work together.</h2></div>
    <div class="r"><p class="lead c-lead">Got a product to shape, a site to build or a story to illustrate? Drop me a line and let's make it happen.</p></div>
   </header>
   <div class="contact">
@@ -171,6 +171,8 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* nav: section links point back to the homepage */
 const SEC=[['about','About'],['experience','Experience'],['toolkit','Toolkit'],['work','Work'],['contact','Contact']];
 $('menu').innerHTML=SEC.map(s=>`<a href="${s[0]==='contact'?'#contact':'index.html#'+s[0]}"${s[0]==='contact'?' class="m-only"':''}${s[0]==='work'?' aria-current="true"':''}>${s[1]}</a>`).join('');
+/* phones: Contact is the header's Get in touch button, copied into the menu */
+{const c=document.querySelector('.bar>.dds-btn').cloneNode(true);c.classList.add('m-only');$('menu').querySelector('.m-only').replaceWith(c)}
 $('fnav').innerHTML=SEC.map(s=>`<a href="${s[0]==='contact'?'#contact':'index.html#'+s[0]}">${s[1]}</a>`).join('');
 {const nav=document.querySelector('.nav'),bt=$('burger'),set=o=>{nav.classList.toggle('open',o);bt.setAttribute('aria-expanded',o);bt.setAttribute('aria-label',o?'Close menu':'Open menu')};
  bt.addEventListener('click',()=>set(!nav.classList.contains('open')));
