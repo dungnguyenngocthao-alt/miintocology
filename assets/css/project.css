@@ -717,3 +717,96 @@
 }
 @media(max-width:600px){.t-utsync .tkh{flex-direction:column;gap:0}}
 .t-utsync .wins li::before{flex:none}
+
+/* ===== Bangee theme (orange + green on dark) and its blocks: personas, needs to features, sitemap. Layout comes from VLGo and UTSync above ===== */
+.cs.t-bangee{--p-navy:#19191f;--p-peri:#ff6421;--p-50:#fff5f0;--p-100:#ffe6db;--p-200:#ffcdb8;--p-slate:#757575;--p-ink:#19191f}
+.t-bangee .cover-flat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.t-bangee .shot.cover-flat{background:linear-gradient(180deg,#26262e,#09090c)} /* shows while the cover loads */
+@media(max-width:600px){.t-bangee .shot.cover-flat{aspect-ratio:1}}
+.t-bangee .app-g .bg-tile.ag-a{background:linear-gradient(180deg,#50dde7,#56e0e9 55%,#d6fafc)}
+.t-bangee .sw.dk{background:var(--c);color:#19191f}
+@media(min-width:601px){.t-bangee .wf{grid-template-columns:repeat(5,minmax(0,1fr))}}
+/* personas: story on the left, needs and goals on the right; avatars are initials; creators wear blue, fans wear yellow, as in the Figma file */
+.ps-tabs button{display:inline-flex;align-items:center;gap:10px;padding:6px 20px 6px 6px}
+.ini{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;font:700 14px/1 var(--font-sans)}
+.ini.creator{background:#1a63b8;color:#fff}.ini.fan{background:#ffb800;color:#19191f}
+.ps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:var(--in) 48px;padding:var(--in);border-radius:var(--r2);background:#f5f5f5}
+.ps[hidden]{display:none}
+.ps-b{display:flex;flex-direction:column;gap:20px;padding:8px 0 8px 8px;min-width:0}
+.ps-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.ps-h h3{margin-right:4px;font-size:32px;line-height:40px}
+.ps-t,.ps-s{padding:6px 14px;border-radius:var(--radius-pill);font:600 14px/20px var(--font-sans)}
+.ps-s{background:#fff}
+.creator .ps-t{background:#1a63b8;color:#fff}.fan .ps-t{background:#ffb800;color:#19191f}
+.ps h4{margin:0 0 4px;font:700 16px/24px var(--font-sans)}
+.ps-x p{margin:0;max-width:72ch;font-size:16px;line-height:26px}
+.ps-n{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.ps-n>div{padding:20px;border-radius:var(--radius-md);background:#fff}
+.ps-n ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ps-n li{position:relative;padding-left:20px;font-size:16px;line-height:24px}
+.ps-n li::before{content:"";position:absolute;left:0;top:8px;width:8px;height:8px;border-radius:50%;background:#1a63b8}
+.fan .ps-n li::before{background:#ffb800}
+/* needs to features */
+.ur-h3{margin:48px 0 20px;font-size:32px;line-height:40px}
+.nf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.nf li{display:grid;grid-template-rows:subgrid;grid-row:span 3;gap:16px;padding:var(--in);border-radius:var(--r2);background:var(--p-50)}
+.nf p{margin:0;font-size:16px;line-height:26px}
+.nf-n span{display:block;color:var(--muted);font-size:14px;line-height:20px;margin-bottom:4px}
+.nf-f{padding-top:16px;border-top:1px solid var(--p-200)}.nf-f b{display:block;font-size:18px;line-height:26px;margin-bottom:4px}
+.av{display:flex;gap:4px}
+/* sitemap: the icon on top, a rail to the five areas, then nested lists with elbow lines */
+.sm-root{display:grid;place-items:center}.sm-root img{display:block;width:72px;height:72px}
+.sm,.sm ul{list-style:none;margin:0;padding:0}
+.sm{--ln:#b9b9b5;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 24px;padding-top:56px;position:relative}
+.sm::before{content:"";position:absolute;left:50%;top:8px;height:20px;border-left:1.5px solid var(--ln)}
+.sm>li{position:relative}
+.sm>li::before{content:"";position:absolute;left:28px;right:-52px;top:-28px;height:28px;border:solid var(--ln);border-width:1.5px 0 0 1.5px}
+.sm>li:last-child::before{right:auto}
+.sm>li:first-child::before{border-top-left-radius:12px}
+.sm b,.sm span{display:inline-block;padding:8px 14px;border-radius:12px;font:600 14px/20px var(--font-sans)}
+@media(min-width:1200px){.sm{grid-template-columns:1.1fr 1.35fr 1.15fr .85fr .95fr}.sm span{white-space:nowrap}}
+.sm b{position:relative;background:#ff6421;color:#19191f;font-size:16px;line-height:24px}
+.sm span{background:#f5f5f5}
+.sm ul{margin-left:14px}
+.sm ul li{position:relative;padding:10px 0 0 18px}
+.sm ul li::before{content:"";position:absolute;left:0;top:0;width:18px;height:28px;border:solid var(--ln);border-width:0 0 1.5px 1.5px;border-bottom-left-radius:8px}
+.sm ul li:not(:last-child)::after{content:"";position:absolute;left:0;top:0;bottom:0;border-left:1.5px solid var(--ln)}
+/* colour ramps, type, shapes */
+.t-bangee .tkr{display:grid;grid-template-columns:190px minmax(0,1fr);gap:16px;align-items:center}
+.t-bangee .tkh b{display:block;font-size:16px;line-height:24px}.t-bangee .tkh span{display:block;font-size:14px;line-height:20px;color:var(--muted)}
+.t-bangee .tok{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-radius:var(--radius-md);overflow:hidden}
+.t-bangee .tok li{display:flex;flex-direction:column;justify-content:space-between;height:96px;padding:12px;background:var(--c);font-size:14px;line-height:20px}
+.osp{font-family:"Open Sans",var(--font-sans);color:#19191f}
+.osp>b{display:block;font-weight:400;font-size:112px;line-height:1.15;color:#ff6421}
+.osp p{margin:8px 0 0;font-size:16px;line-height:26px}
+.shp{flex:1;display:flex;align-items:center;justify-content:space-around;gap:12px;min-height:200px;padding:24px;border-radius:var(--radius-md);background:#19191f}
+.dsx .shp svg{flex:0 1 72px;width:72px;min-width:0;height:72px}
+/* logo */
+.t-bangee .lg-c.grid{position:relative;background:#fff linear-gradient(#fff,#fff);box-shadow:inset 0 0 0 1px var(--p-100);overflow:hidden}
+.t-bangee .lg-c.grid img{position:relative;width:200px;max-width:100%;aspect-ratio:1;box-sizing:content-box;background:linear-gradient(90deg,#9bbcf0 1px,transparent 1px) 0 0/10% 100%,linear-gradient(#9bbcf0 1px,transparent 1px) 0 0/100% 10%;outline:1px solid #9bbcf0}
+.t-bangee .lg-c.lock{align-content:center;gap:16px;background:#19191f}
+.t-bangee .lg-c.lock img:first-child{width:45%}.t-bangee .lg-c.lock img+img{width:80%}
+@media(max-width:1024px){
+ .ps{grid-template-columns:minmax(0,1fr);gap:24px}.ps-b{padding:4px}.ps-h h3,.ur-h3{font-size:28px;line-height:36px}.ur-h3{margin-top:40px}
+ .nf{grid-template-columns:minmax(0,1fr)}.nf li{grid-template:auto auto/auto minmax(0,1fr) minmax(0,1fr);grid-row:auto;grid-template-rows:auto;gap:20px}
+ .nf-f{padding:0 0 0 20px;border-top:0;border-left:1px solid var(--p-200)}.av{min-width:116px}
+ /* three areas per row would split the rail, so it goes; each area starts at its own label */
+ .sm-root,.sm::before,.sm>li::before{display:none}
+ .sm{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px;padding-top:0}
+ .t-bangee .tkr{grid-template-columns:minmax(0,1fr);gap:8px}
+}
+@media(min-width:601px) and (max-width:1024px){.t-bangee .iso{max-width:470px}}
+@media(min-width:601px) and (max-width:768px){.t-bangee .iso{max-width:340px}}
+@media(max-width:600px){
+ .ps-tabs button{padding:6px 16px 6px 6px}
+ .ps-h h3,.ur-h3{font-size:24px;line-height:32px}.ur-h3{margin:32px 0 16px}
+ .ps-x p,.ps-n li,.nf p{font-size:14px;line-height:22px}.ps-n li::before{top:7px}
+ .ps-n{grid-template-columns:minmax(0,1fr)}.ps-n>div{padding:16px}
+ .nf li{grid-template-columns:minmax(0,1fr);gap:12px}.nf-f{padding:12px 0 0;border-left:0;border-top:1px solid var(--p-200)}.nf-f b{font-size:16px;line-height:24px}
+ /* sitemap swipes sideways, one area in view with the next one peeking */
+ .sm{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;gap:0 12px;margin:0 calc(-1*var(--sec));padding:0 var(--sec);overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 var(--sec);scrollbar-width:none}
+ .sm::-webkit-scrollbar{display:none}.sm>li{scroll-snap-align:start}
+ .t-bangee .tok{grid-template-columns:minmax(0,1fr)}.t-bangee .tok li{flex-direction:row;align-items:center;height:40px;padding:0 12px}
+ .osp>b{font-size:80px}.shp{min-height:140px;padding:16px}
+ .t-bangee .lg-c.grid img{width:100%}
+}

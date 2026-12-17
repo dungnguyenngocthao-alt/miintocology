@@ -186,11 +186,11 @@ $('tkit').addEventListener('pointerdown',e=>{const t=e.target.closest('.tool');i
  t.addEventListener('pointermove',mv);t.addEventListener('pointerup',up);t.addEventListener('pointercancel',up)});
 
 /* projects (names from the Figma portfolio index) */
-const PR=[['TCP Portal','UI/UX'],['ASIA COOP','UI/UX'],['PSO 7 Habits','UI/UX'],['VLU Websites','UI/UX'],['VLGo','UI/UX'],['UTSync','UI/UX'],['Con Cà Con Kê','Illustration'],['Marketing Leadership Masterclass','Illustration'],['Branding','Soon'],['Logo','Soon']];
+const PR=[['TCP Portal','UI/UX'],['ASIA COOP','UI/UX'],['PSO 7 Habits','UI/UX'],['VLU Websites','UI/UX'],['VLGo','UI/UX'],['UTSync','UI/UX'],['Bangee','UI/UX'],['Con Cà Con Kê','Illustration'],['Marketing Leadership Masterclass','Illustration'],['Branding','Soon'],['Logo','Soon']];
 /* one-line descriptor shown in grey beside each project name: placeholders, edit freely */
-const DESC=['Internal HR portal','Landing page','Landing page','University websites','Mobile app','Support ticket app',"Children's book illustration",'Course key visuals','Brand identity','Logo design'];
+const DESC=['Internal HR portal','Landing page','Landing page','University websites','Mobile app','Support ticket app','Creator community app',"Children's book illustration",'Course key visuals','Brand identity','Logo design'];
 /* projects with a case study page */
-const PAGE={0:'project-tcp-portal.html',1:'project-asia-coop.html',2:'project-pso-7-habits.html',3:'project-vlu-websites.html',4:'project-vlgo.html',5:'project-utsync.html'};
+const PAGE={0:'project-tcp-portal.html',1:'project-asia-coop.html',2:'project-pso-7-habits.html',3:'project-vlu-websites.html',4:'project-vlgo.html',5:'project-utsync.html',6:'project-bangee.html'};
 const COL={'UI/UX':['var(--green-500)','var(--cyan-200)','var(--yellow-400)','var(--purple-300)'],'Illustration':['var(--purple-300)','var(--orange-100)'],'Soon':['var(--paper-200)']};
 const ACC=['var(--purple-300)','var(--green-500)','var(--orange-500)','var(--cyan-400)'];
 const lab=c=>c==='Soon'?'Coming soon':c;
@@ -199,13 +199,13 @@ let filt='UI/UX',pg=0;const phone=matchMedia('(max-width:600px)');const cnt=PR.r
 $('filters').innerHTML=['UI/UX','Illustration','Soon'].map(f=>`<button type="button" data-f="${f}" aria-pressed="${f===filt}">${f==='Soon'?'Branding & Logo':f}<span class="n">${cnt[f]}</span></button>`).join('');
 const GO='<span class="go"><svg aria-hidden="true"><use href="#arr"/></svg></span>';
 /* projects with a real cover screenshot (used in the hover preview and the tablet/phone cover) */
-const COVER={0:'assets/projects/tcp-portal/dashboard-employee.png',1:'assets/projects/asia-coop/hero.jpg',2:'assets/projects/pso-7-habits/hero.jpg',3:'assets/projects/vlu-websites/cover.jpg',4:'assets/projects/vlgo/cover.jpg',5:'assets/projects/utsync/cover.jpg'};
+const COVER={0:'assets/projects/tcp-portal/dashboard-employee.png',1:'assets/projects/asia-coop/hero.jpg',2:'assets/projects/pso-7-habits/hero.jpg',3:'assets/projects/vlu-websites/cover.jpg',4:'assets/projects/vlgo/cover.jpg',5:'assets/projects/utsync/cover.jpg',6:'assets/projects/bangee/cover.jpg'};
 const art=(p,i)=>COVER[i]?`<span class="mk mk-img" aria-hidden="true"><img src="${COVER[i]}" alt="" loading="lazy" decoding="async"></span>`:p[1]==='Illustration'?'<span class="sh2" aria-hidden="true"><i></i><i></i></span>':p[1]==='Soon'?'':`<span class="mk" aria-hidden="true"><span class="tb"><i></i><i></i><i></i></span><span class="bd"><span><s></s><s></s><s></s><u style="background:${ACC[i%4]}"></u></span><em style="background:${ACC[(i+1)%4]}"></em></span></span>`;
 /* phones page through 3 projects at a time; tablet and desktop list them all */
 const render=()=>{const all=PR.map((p,i)=>[...p,i]).filter(p=>filt==='All'||p[1]===filt);const k={};
  const bg=p=>{const c=COL[p[1]];k[p[1]]=(k[p[1]]||0)+1;return c[(k[p[1]]-1)%c.length]};
  const per=phone.matches?3:all.length,pages=Math.ceil(all.length/per);pg=Math.min(pg,pages-1);
- all.forEach(p=>{if(p[1]!=='Soon')p.bgc=bg(p)});all.forEach(p=>{if(p[2]===0)p.bgc='#4b55c4';if(p[2]===1)p.bgc='#ffffff';if(p[2]===2)p.bgc='#4e2a84';if(p[2]===3)p.bgc='#1f2251';if(p[2]===4)p.bgc='#fde1e5';if(p[2]===5)p.bgc='#fff4d3'});const list=all.slice(pg*per,pg*per+per);
+ all.forEach(p=>{if(p[1]!=='Soon')p.bgc=bg(p)});all.forEach(p=>{if(p[2]===0)p.bgc='#4b55c4';if(p[2]===1)p.bgc='#ffffff';if(p[2]===2)p.bgc='#4e2a84';if(p[2]===3)p.bgc='#1f2251';if(p[2]===4)p.bgc='#fde1e5';if(p[2]===5)p.bgc='#fff4d3';if(p[2]===6)p.bgc='#19191f'});const list=all.slice(pg*per,pg*per+per);
  const pa=$('pager');pa.hidden=pages<2;pa.innerHTML=pages<2?'':`<button type="button" class="pg-a" data-p="${pg-1}" aria-label="Previous page"${pg?'':' disabled'}><svg aria-hidden="true"><use href="#arr"/></svg></button>`+Array.from({length:pages},(_,i)=>`<button type="button" class="pg-n" data-p="${i}"${i===pg?' aria-current="page"':''} aria-label="Page ${i+1}">${i+1}</button>`).join('')+`<button type="button" class="pg-a" data-p="${pg+1}" aria-label="Next page"${pg<pages-1?'':' disabled'}><svg aria-hidden="true"><use href="#arr"/></svg></button>`;
  const L=$('plist');L.classList.remove('flip');L.innerHTML=list.map((p,i)=>{const soon=p[1]==='Soon',n=String(p[2]+1).padStart(2,'0');
   return `<li style="--i:${Math.min(i,8)}"${soon?' class="soon"':` data-bg="${p.bgc}" data-i="${p[2]}"`}>${soon?'<span class="pl">':`<a class="pl" href="${PAGE[p[2]]||'#work'}">`}<span class="no">${n}</span><span class="nm">${esc(p[0])}<small>${esc(DESC[p[2]]||'')}</small></span>${soon?`<span class="tg">${lab(p[1])}</span>`:''}${soon?'':GO}${soon?'':`<span class="tp" aria-hidden="true"><span><span class="tc" style="background:${p.bgc}">${art(PR[p[2]],p[2])}</span></span></span>`}${soon?'</span>':'</a>'}</li>`}).join('');void L.offsetWidth;L.classList.add('flip')};
