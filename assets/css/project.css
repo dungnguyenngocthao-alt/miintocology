@@ -577,9 +577,9 @@
 /* ===== UTSync theme (creator orange + handler cyan) and its design system. Page layout and blocks come from VLGo above ===== */
 .cs.t-utsync{--p-navy:#00474f;--p-peri:#ff8302;--p-50:#fffaf0;--p-100:#fff4d3;--p-200:#ffe6a5;--p-slate:#757575;--p-ink:#212121}
 .t-utsync .cover-flat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.t-utsync .shot.cover-flat{background:linear-gradient(60deg,#002329,#08979c)} /* shows while the cover loads */
+.t-utsync .shot.cover-flat{background:linear-gradient(60deg,#ff8302,#ff9a0a 50%,#ffc65c)} /* shows while the cover loads */
 @media(max-width:600px){.t-utsync .shot.cover-flat{aspect-ratio:1}}
-.t-utsync .app-g .bg-tile.ag-a{background:linear-gradient(60deg,#002329,#00474f 55%,#08979c)}
+.t-utsync .app-g .bg-tile.ag-a{background:linear-gradient(60deg,#ff8302,#ff9a0a 50%,#ffc65c)}
 .t-utsync .sw.dk{background:var(--c);color:#212121}
 /* ten wireframes: two even rows of five */
 @media(min-width:601px){.t-utsync .wf{grid-template-columns:repeat(5,minmax(0,1fr))}}
@@ -614,7 +614,7 @@
 .t-utsync .i-switch{-webkit-mask-image:url(../projects/utsync/system/icons/switch.png);mask-image:url(../projects/utsync/system/icons/switch.png)}
 .t-utsync .uts .nt{margin:0;font-size:14px;line-height:22px;color:var(--muted)}
 /* primary tokens: role name on the left, ten steps with their hex */
-.t-utsync .tkr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;align-items:center}
+.t-utsync .tkr{display:grid;grid-template-columns:190px minmax(0,1fr);gap:16px;align-items:center}
 .t-utsync .tkh b{display:block;font-size:16px;line-height:24px}.t-utsync .tkh span{font-size:14px;line-height:20px;color:var(--muted)}
 .t-utsync .tok{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));border-radius:var(--radius-md);overflow:hidden}
 .t-utsync .tok li{display:flex;flex-direction:column;justify-content:space-between;height:96px;padding:10px;background:var(--c);font-size:14px;line-height:20px}
@@ -715,3 +715,5 @@
  .t-utsync .fm-c{grid-template-columns:1fr 1fr}.t-utsync .fm-c span:nth-child(3){display:none}
  .t-utsync .icg .ui{width:28px;height:28px}
 }
+@media(max-width:600px){.t-utsync .tkh{flex-direction:column;gap:0}}
+.t-utsync .wins li::before{flex:none}
